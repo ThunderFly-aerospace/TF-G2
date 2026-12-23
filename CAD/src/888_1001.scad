@@ -29,10 +29,10 @@ module 888_1001(){
                       rotate([45, 0, 0])
                         cube([base_length-26, 3, 3], center = true);
 
-                translate([26, 0, base_thickness]) dovetail_socket(160, connector="XT60");
+                //translate([26, 0, base_thickness]) dovetail_socket(160, connector="XT60");
 
                 // vyztuzeni zadni strany
-                translate([base_length-2, -base_width/2, base_thickness]) cube([2, base_width, 2]);
+                translate([base_length-3, -base_width/2, base_thickness]) cube([3, base_width, rantl_height]);
 
                 for(x=[5, 8, 12])
                 translate([base_length-5.5 - base_patern*2*x, -base_width/2, base_thickness]) cube([1, base_width, 0.5]);
@@ -41,6 +41,10 @@ module 888_1001(){
                 // translate([base_length/2-7/2, -base_width/2, base_thickness]) cube([7, base_width, 2]);
 
             }
+            
+            //zpevnění u uchycení ocasu
+            translate([200,0,base_thickness/2])
+                cube([20,0.5,2*base_thickness],center=true);
 
             // Srazeni spodnich hran
             for(y=[-base_width/2, base_width/2])

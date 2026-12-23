@@ -14,9 +14,7 @@ include <position/position_888_1006.scad> // Policka na payload
 include <position/position_888_1007.scad> // spodni pricka pylonu
 //include <position/position_888_1008.scad> // horni pricka pylonu
 include <position/position_888_1009.scad> //
-include <position/position_888_1010.scad> // TFSLOT
-include <position/position_888_1011.scad>
-include <position/position_888_1012.scad>
+// 1010, 1011 and 1012 come from position_rotorhead.scad
 //include <position/position_888_1009.scad>
 //include <position/position_888_1013.scad>
 //include <position/position_888_1018.scad>

@@ -123,6 +123,10 @@ rotor_blade_part_list = [0, 50, 200, 350, 500];
 // Otvory pro pripevneni na platformu
 platform_mount_points = [base_patern*8, base_patern*26];
 
+cover_rantl_thickness = 0.8; // tloustka rantlu, ktery ma mit ramecek pro pripevneni a zpevneni oblecku.. 
+
+leg_screw_dy = 20; // Vzdalenost sroubu, na ktery se upevnuji podvozkove nohy
+
 /////
 // Parametry rotorové hlavy
 /////
@@ -132,7 +136,7 @@ platform_mount_points = [base_patern*8, base_patern*26];
 
 bearing_outer_diameter = 10.2;
 bearing_thickness = 4;
-bearing_shaft_length = 20;
+bearing_shaft_length = 20.6;
 
 
 ////
@@ -208,6 +212,15 @@ mount_tube_in_d=7.5;  // landing gear mount tube inner diameter
 mount_tube_out_d=10.0; // landing gear mount tube outer diameter
 skid_tube_d=6.0;  // landing gear skid tube outer diameter
 
+// landing gear and tail placement used in assembly/position
+skid_front_position = [44.5, -24.1];  // [x, z] of front mount tube, given by the hole in 888_2004
+skid_rear_position = [280, -25];      // [x, z] of rear mount tube, given by the hole in 888_2006
+skid_mount_tube_length = 320;         // FIXME estimated from photos in issue #128
+skid_height = 120;                    // FIXME estimated from photos in issue #128, mount tube axis to ground
+skid_angle = 70;                      // angle between mount tube and skid tube, same as in 888_2101
+// 888_3008 clamps the tail pipe above the rear mount tube
+tail_pipe_position_z = skid_rear_position[1] + tail_pipe_d/2 + mount_tube_out_d/2 + 1;
+
 // elevator parameters
 
 elevator_pitch = 2; // elevator pitch relative to main fuselage axis
@@ -237,6 +250,8 @@ uhel_x = 90 - 79;
 
 maximum_printable_size = 150;
 
+// FIXME: Jak zapnout figerglass z procesoru3d ?
+// fiberglass_gear = false;
 
 
 // Rotor pylon parameters
@@ -292,9 +307,9 @@ free_flap_bearings_ring_h=1.5;
 
 free_flap_negativ_flap_limit=5;
 free_flap_bearing_add=4;
-free_flap_desk_add=1.5;
+free_flap_desk_add=1;
 free_flap_desk_h=2.5;
-free_flap_central_part_screw_cylinder_h=free_flap_desk_h+2;
+free_flap_central_part_screw_cylinder_h=free_flap_desk_h+2;  // used by 888_4009_4_blades
 
 free_flap_delta_angle=-rotor_delta_angle;
 free_flap_blade_screw_distance=blade_mount_screw_distance;

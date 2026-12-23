@@ -41,6 +41,9 @@ module 888_4008(draft = true){
     rpm_sensor_base_h= 2;
     rpm_sensor_count=16;
     rpm_hole_h = 50;
+    rpm_sensor_magnet_diameter=1.5;
+    rpm_sensor_magnet_height=1.2;
+    rpm_sensor_magnet_r=13.5+2;    // teeth center: (rpm_sensor_inner_r+starter_rope_d/2) / 2;
     //rpm_hole_width = 7;
 
     screws_head_d=7;
@@ -48,12 +51,13 @@ module 888_4008(draft = true){
 
 
 
-    translate([0,0,-top_thickness])
+    //translate([0,0,-top_thickness])
         rotate([0,0, rotor_delta_angle]) {
             difference() {
                 union(){
                     difference()
                     {
+                            echo(top_thickness+starter_top_h+rpm_sensor_h)
                             union()
                             {
                                 cylinder(r1 = rotor_center_r, d2=starter_rope_d, h = top_thickness+starter_top_h, $fn = draft?rpm_sensor_count:120);
@@ -82,8 +86,8 @@ module 888_4008(draft = true){
                             }
 
                           }
-                          translate([0,0,top_thickness + M3_nut_height + sensor_cap_height/2])
-                                cylinder(h=sensor_cap_height*0.7, d1=starter_pipe_d_middle, d2 = starter_pipe_d_middle, $fn=draft?rpm_sensor_count:120);
+                          translate([0,0,top_thickness + M3_nut_height + sensor_cap_height/2-0.005])
+                                cylinder(h=sensor_cap_height*0.7+0.01, d1=starter_pipe_d_middle, d2 = starter_pipe_d_middle, $fn=draft?rpm_sensor_count:120);
                           translate([0,0,top_thickness + M3_nut_height + 1.2*sensor_cap_height])
                                 cylinder(h=sensor_cap_height, d1=starter_pipe_d_middle, d2 = starter_pipe_d_bottom, $fn=draft?rpm_sensor_count:120);
                     }
@@ -122,9 +126,9 @@ module 888_4008(draft = true){
                */
               // screw_thread(15,4,55,100,PI/2,2);
 
-              // Otvor na zastrceni provazku
-              translate([0, 0, starter_top_h+top_thickness + rpm_sensor_h -1.65 ])
-                  rotate([-90, 0, -rotor_delta_angle - 45])
+              // Rope initial fix hole
+              translate([0, 0, starter_top_h+top_thickness + rpm_sensor_h -1.65 - starter_rope_d/2])
+                  rotate([-45, 0, -rotor_delta_angle - 45])
                     cylinder(d = starter_rope_diameter, h = 50, center = false, $fn = 10);
 
               // Cut for rope fix before start
@@ -134,13 +138,13 @@ module 888_4008(draft = true){
                       cube([starter_pipe_d_middle, starter_pipe_d_middle, starter_rope_diameter]);
 
 
-              // Otvory pro senzor
+              // Optical sensor teeth
               translate([0,0,top_thickness + M3_nut_height + sensor_cap_height])
                 intersection() {
                     union(){  // sensor teeth outer rim
                       cylinder(d = starter_pipe_d_middle, h = rpm_hole_h/4, $fn = draft?rpm_sensor_count:120);
                       translate([0, 0, - M3_nut_height - sensor_cap_height + rpm_sensor_h + starter_top_h - starter_rope_diameter])
-                        cylinder(d1 = starter_pipe_d_middle, d2 = starter_rope_d - starter_rope_diameter/2, h = starter_rope_diameter, $fn = draft?rpm_sensor_count:120);
+                        cylinder(d1 = starter_pipe_d_middle, d2 = starter_rope_d - starter_rope_diameter/2, h = starter_rope_diameter+0.01, $fn = draft?rpm_sensor_count:120);
                     }
 
                     for (i=[0:rpm_sensor_count]) rotate([0, 0, (360/rpm_sensor_count)*i]){
@@ -149,17 +153,26 @@ module 888_4008(draft = true){
                     }
                 }
 
+              // Magnetic sensor's magnets
+              for (i=[0:rpm_sensor_count]) rotate([0, 0, (360/rpm_sensor_count)*(i + 1/2)]){
+                  translate([0, rpm_sensor_magnet_r, top_thickness + rpm_sensor_h + starter_top_h-rpm_sensor_magnet_height])
+                  cylinder(d = rpm_sensor_magnet_diameter, h = rpm_sensor_magnet_height, $fn = draft?rpm_sensor_count:50);
+              }
+
+
+
               // rotor axis
               cylinder(d = M3_screw_diameter+0.1, h = 3* thickness+starter_top_h, center = true, $fn = 20);
               // Rotor nut
               translate([0, 0, -0.1])
                     union(){
                         cylinder(d = M3_nut_diameter, h = 6+0.2, $fn = 6);
-                        translate([0, 0, 6-1]) cylinder(d2 = M3_nut_diameter+1, d1 = M3_nut_diameter, h = 1, $fn = 6);
-                        for(r = [1:6])
+                        translate([0, 0, 6-1]) 
+                            cylinder(d2 = M3_nut_diameter+1, d1 = M3_nut_diameter, h = 1, $fn = 6);
+                        /*for(r = [1:6])
                             rotate([0, 0, r*360/6])
                                 translate([M3_nut_diameter/2, 0, 0])
-                                    cylinder(d=1, h=6+0.2, $fn=3);
+                                    cylinder(d=1, h=6+0.2, $fn=3);*/
                     }
 
 
@@ -202,3 +215,9 @@ module 888_4008(draft = true){
 
 
 888_4008($preview);
+
+/*intersection()
+{
+    888_4008(false);
+    cube([50,50,50]);
+}*/

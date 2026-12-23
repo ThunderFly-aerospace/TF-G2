@@ -17,6 +17,7 @@ sides_split_positions = [-5, length/3-5, length/3*2, length];
 side_base_thickness = 0.2*6;
 
 additional_edge_thickness = 0.1;
+additional_slider_thickness = 0.1;
 
 suspension_holder_thickness = 0.41*15;
 suspension_bow_diameter = 200;      //cylinder_r1
@@ -116,8 +117,12 @@ difference(){
     translate([start_x + additional_x_move, start_y + additional_y_move, 6])
     rotate ([0,90,0])
         difference(){
-            translate([suspension_holder_thickness/2 - additional_thickness/2 , suspension_bow_diameter/2 - join_height/2 + additional_height_y_move, additional_width_x_move])
-                cube([suspension_holder_thickness + additional_thickness, join_height + 2*presah + additional_height, join_height + additional_width], center=true);
+            union(){
+                translate([suspension_holder_thickness/2 - additional_thickness/2 , suspension_bow_diameter/2 - join_height/2 + additional_height_y_move, additional_width_x_move])
+                    cube([suspension_holder_thickness + additional_thickness, join_height + 2*presah + additional_height, join_height + additional_width], center=true);
+                translate([suspension_holder_thickness/2 - additional_thickness/2 - cover_rantl_thickness - 0.2, suspension_bow_diameter/2 - join_height/2 + additional_height_y_move, additional_width_x_move])
+                    cube([suspension_holder_thickness + additional_thickness, suspension_join_screw_distance + M3_screw_diameter, suspension_join_screw_distance + M3_screw_diameter], center=true);
+            }
             translate([0,additional_height_y_move,additional_width_x_move])
             mirror_copy([0, 0, 1])
             translate([-0.1, suspension_bow_diameter/2 + presah/2 - M3_screw_diameter/2, suspension_join_screw_distance/2])
@@ -140,7 +145,7 @@ difference(){
                 }
             rotate([0, -90, 0]) // neutralise rotation from line 117
             translate([-0.1, suspension_bow_diameter/2 - join_height - M3_screw_diameter/2, -4+join_height - additional_width])
-                cylinder(d=mount_tube_out_d, h = 8,$fn=60);
+                cylinder(d=mount_tube_out_d, h = 8 + cover_rantl_thickness + 0.2,$fn=60);
         };
     888_1003();
 
@@ -148,11 +153,6 @@ difference(){
     translate([0, -50, -0.5])
       cube([120,130,1.7]);
 
-    // Otvory pro kryt
-    //    - negativ difference (1003 has positive)
-	for(x=platform_mount_points)
-		translate([x, 0, 0])
-			cylinder(d = 8 + additional_edge_thickness/2, h = 20 + suspension_holder_thickness+0.1, $fn=30);
 
     // dolni rada
 	for(x = [20:10:base_length])
