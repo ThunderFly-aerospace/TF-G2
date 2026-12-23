@@ -25,7 +25,9 @@ cd CAD/src/printplate && make PRINTER=mini   # AMF and gcode for printing
 - `utils/Makefile` prefixes the `processor3D` call with `-`, so **`make` succeeds even when a part fails**. Read the output, or run `make STRICT= -k` as CI does.
 - `make` first symlinks the `.ini` profiles for `PRINTER` (`mini`, `edee`, `ender3`, `mlab3d`) into `CAD/slicing/` and deletes them at the end. Edit profiles in the submodule, not there.
 - `OPENSCAD_BIN`, `SLIC3R_BIN` and `BLENDER_BIN` select the binaries `processor3D` runs.
-- The two workflows need different tools. Previews use our OpenSCAD fork (`OPENSCAD_RELEASE` in `render_previews.yml` names the release) and the `blender` branch of `processor3D`. Printable files use OpenSCAD 2021.01, because newer versions cannot export AMF, and the `PrusaSlicer` branch. So parts must compile in both OpenSCAD versions.
+- CI renders everything with the release of our OpenSCAD fork named in `.github/actions/setup/action.yml` (`openscad-release`).
+- The fork cannot export AMF, which `processor3D` needs for slicing. For `printplate/`, put `python3 <repo>/utils/openscad_amf.py` before the OpenSCAD command in `OPENSCAD_BIN`.
+- Previews need the `blender` branch of `processor3D`, printable files the `PrusaSlicer` branch.
 - Both workflows share `.github/actions/setup`, which reads the private repositories with the `GITHUBPAT` secret.
 
 ### Single parts and checks

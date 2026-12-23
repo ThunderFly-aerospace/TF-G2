@@ -7,6 +7,7 @@ on:
       - '**.ini'
       - '.github/workflows/printable_files.yml'
       - '.github/actions/**'
+      - 'utils/**'
     branches:
       - '*'
   workflow_dispatch:
@@ -21,15 +22,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 180
     strategy:
       matrix:
         # printer: [mini, edee, mlab3d]
         printer: [mini]
     env:
       PRINTER: ${{ matrix.printer }}
-      # processor3D needs AMF, which newer OpenSCAD versions (including our fork) cannot export.
-      OPENSCAD_URL: https://files.openscad.org/OpenSCAD-2021.01-x86_64.AppImage
       PRUSASLICER_URL: https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.6.0/PrusaSlicer-2.6.0+linux-x64-GTK3-202306191220.AppImage
 
     steps:
@@ -50,18 +49,18 @@ jobs:
           yagv-ref: a541869d11d3c094f1d7a3ed4d3c0c30489398e9
           python-packages: matplotlib thumby
 
-      - name: Install OpenSCAD and PrusaSlicer
+      - name: Install PrusaSlicer
         run: |
-          for tool in openscad prusaslicer; do
-            mkdir "$RUNNER_TEMP/$tool"
-            cd "$RUNNER_TEMP/$tool"
-            if [ "$tool" = openscad ]; then url=$OPENSCAD_URL; else url=$PRUSASLICER_URL; fi
-            curl -fsSL --retry 3 -o tool.AppImage "$url"
-            chmod +x tool.AppImage
-            ./tool.AppImage --appimage-extract > /dev/null
-          done
-          echo "OPENSCAD_BIN=xvfb-run --auto-servernum $RUNNER_TEMP/openscad/squashfs-root/AppRun" >> "$GITHUB_ENV"
-          echo "SLIC3R_BIN=$RUNNER_TEMP/prusaslicer/squashfs-root/AppRun" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/prusaslicer"
+          cd "$RUNNER_TEMP/prusaslicer"
+          curl -fsSL --retry 3 -o prusaslicer.AppImage "$PRUSASLICER_URL"
+          chmod +x prusaslicer.AppImage
+          ./prusaslicer.AppImage --appimage-extract > /dev/null
+          echo "SLIC3R_BIN=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
+
+      # processor3D slices AMF files, which our OpenSCAD cannot export.
+      - name: Add AMF export
+        run: echo "OPENSCAD_BIN=python3 $GITHUB_WORKSPACE/utils/openscad_amf.py $OPENSCAD_BIN" >> "$GITHUB_ENV"
 
       - name: Make
         run: make -C CAD/src/printplate STRICT= -k

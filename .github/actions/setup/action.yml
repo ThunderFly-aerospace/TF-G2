@@ -1,5 +1,5 @@
 name: Set up ThunderFly CAD tools
-description: Check out the submodules and install processor3D and yagv into a virtual environment.
+description: Check out the submodules, install OpenSCAD (sets OPENSCAD_BIN), processor3D and yagv.
 
 inputs:
   token:
@@ -11,6 +11,9 @@ inputs:
   yagv-ref:
     description: Branch, tag or commit of yagv
     required: true
+  openscad-release:
+    description: Release of https://github.com/ThunderFly-aerospace/openscad with the AppImage to use
+    default: '2026_10_16'
   python-packages:
     description: Additional packages from PyPI
     default: ''
@@ -58,3 +61,17 @@ runs:
           "git+https://github.com/ThunderFly-aerospace/yagv@$YAGV_REF" \
           "git+ssh://git@github.com/ThunderFly-aerospace/processor3D.git@$PROCESSOR3D_REF"
         echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+    - name: Install OpenSCAD
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RELEASE: ${{ inputs.openscad-release }}
+      run: |
+        mkdir "$RUNNER_TEMP/openscad"
+        cd "$RUNNER_TEMP/openscad"
+        gh release download "$RELEASE" --repo ThunderFly-aerospace/openscad --pattern 'OpenSCAD-*-x86_64.AppImage' --output openscad.AppImage
+        chmod +x openscad.AppImage
+        ./openscad.AppImage --appimage-extract > /dev/null
+        xvfb-run --auto-servernum "$PWD/squashfs-root/AppRun" --version
+        echo "OPENSCAD_BIN=xvfb-run --auto-servernum $PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
