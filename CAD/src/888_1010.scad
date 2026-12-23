@@ -7,7 +7,6 @@ use <./lib/stdlib/naca4.scad>
 
 
 include <../parameters.scad>
-include <MCAD/servos.scad>
 
 servo_z_offset = 1;
 tfslot_dist = 19;

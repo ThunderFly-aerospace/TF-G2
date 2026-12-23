@@ -2,6 +2,6 @@
 include <../../../parameters.scad>
 use <../../888_1009.scad>
 
-    //translate([145+30, 0, pylon_holder_side_mount_height + pilot_height_separation])
-    translate([160, 0, 55])
-        pylon_pipes(below = -3, above=-5);
+    // from the bottom of the hole in 888_1009 to the top of the hole in 888_1010
+    translate([160 + pylon_pipe_offset, 0, 55])
+        pylon_pipes(d = 10, below = 0, above = -2);

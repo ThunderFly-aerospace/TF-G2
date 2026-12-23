@@ -1,5 +1,5 @@
 include <../parameters.scad>
-include <lib/stdlib/polyScrewThread_r1.scad>
+include <lib/polyScrewThread.scad>
 
 module 888_4008(draft = true){
 
