@@ -1,0 +1,57 @@
+name: Set up ThunderFly CAD tools
+description: Check out the submodules and install processor3D and yagv into a virtual environment.
+
+inputs:
+  token:
+    description: Personal access token that can read the private ThunderFly repositories
+    required: true
+  processor3d-ref:
+    description: Branch, tag or commit of processor3D
+    required: true
+  yagv-ref:
+    description: Branch, tag or commit of yagv
+    required: true
+  python-packages:
+    description: Additional packages from PyPI
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    # The submodule URLs are git@github.com:...; rewrite them to HTTPS with the token.
+    - name: Check access to private repositories
+      shell: bash
+      env:
+        TOKEN: ${{ inputs.token }}
+      run: |
+        if [ -z "$TOKEN" ]; then
+          echo "::error::Secret GITHUBPAT is empty."
+          exit 1
+        fi
+        base="https://x-access-token:$TOKEN@github.com/"
+        git config --global --add "url.$base.insteadOf" "git@github.com:"
+        git config --global --add "url.$base.insteadOf" "ssh://git@github.com/"
+        for repo in processor3D 3dprinter_configs PrintedRotor; do
+          if ! GIT_TERMINAL_PROMPT=0 git ls-remote -q "git@github.com:ThunderFly-aerospace/$repo.git" HEAD > /dev/null; then
+            echo "::error::Secret GITHUBPAT cannot read ThunderFly-aerospace/$repo. The token has probably expired, create a new one."
+            exit 1
+          fi
+        done
+
+    - name: Check out submodules
+      shell: bash
+      run: git submodule update --init --recursive --depth 1 --jobs 4
+
+    - name: Install Python tools
+      shell: bash
+      env:
+        PROCESSOR3D_REF: ${{ inputs.processor3d-ref }}
+        YAGV_REF: ${{ inputs.yagv-ref }}
+        PACKAGES: ${{ inputs.python-packages }}
+      run: |
+        python3 -m venv "$RUNNER_TEMP/venv"
+        # shellcheck disable=SC2086
+        "$RUNNER_TEMP/venv/bin/pip" install stlsort lxml $PACKAGES \
+          "git+https://github.com/ThunderFly-aerospace/yagv@$YAGV_REF" \
+          "git+ssh://git@github.com/ThunderFly-aerospace/processor3D.git@$PROCESSOR3D_REF"
+        echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
