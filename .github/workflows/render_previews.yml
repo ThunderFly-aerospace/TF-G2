@@ -38,7 +38,7 @@ jobs:
       - name: Set up CAD tools
         uses: ./.github/actions/setup
         with:
-          token: ${{ secrets.GITHUBPAT }}
+          token: ${{ secrets.PAT }}
 
       - name: Remove old outputs
         run: rm -f CAD/png/*.png CAD/stl/*.stl

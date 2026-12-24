@@ -28,7 +28,7 @@ cd CAD/src/printplate && make PRINTER=mini   # 3MF and gcode for printing
 - CI renders everything with the release of our OpenSCAD fork named in `.github/actions/setup/action.yml` (`openscad-release`).
 - Use the `openscad-3mf` branch of `processor3D`. It converts the `//@` directives to `slicer_modifier()` of the fork and slices a 3MF; older branches need AMF, which the fork cannot export.
 - `SKIP="<name> ..."` leaves files out of `make`. CI uses it for printplates that do not fit the printer (`skip` in `printable_files.yml`); any other failed file fails the job.
-- Both workflows share `.github/actions/setup`, which reads the private repositories with the `GITHUBPAT` secret.
+- Both workflows share `.github/actions/setup`, which reads the private repositories with the `PAT` organization secret.
 
 ### Single parts and checks
 

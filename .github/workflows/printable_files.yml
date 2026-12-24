@@ -46,7 +46,7 @@ jobs:
       - name: Set up CAD tools
         uses: ./.github/actions/setup
         with:
-          token: ${{ secrets.GITHUBPAT }}
+          token: ${{ secrets.PAT }}
 
       - name: Install PrusaSlicer
         run: |
@@ -68,4 +68,4 @@ jobs:
           destination_folder: 'gcode'
           destination_repo: 'ThunderFly-aerospace/gcodes'
           target_branch: ${{ github.repository }}/${{ github.ref_name }}/${{ matrix.printer }}
-          token: ${{ secrets.GITHUBPAT }}
+          token: ${{ secrets.PAT }}
