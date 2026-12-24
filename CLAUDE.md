@@ -18,7 +18,7 @@ The Makefiles are thin configurations of `utils/Makefile`, which runs `processor
 cd CAD/src && make                     # parts -> CAD/stl, CAD/png
 cd CAD/src/assembly/position && make   # positioned parts -> CAD/stl/position_*.stl
 cd CAD/src/assembly && make            # assemblies; images go to doc/assembly_guide/img
-cd CAD/src/printplate && make PRINTER=mini   # AMF and gcode for printing
+cd CAD/src/printplate && make PRINTER=mini   # 3MF and gcode for printing
 ```
 
 - `processor3D` is a private ThunderFly tool. It is not on PyPI; CI installs it from a private repository.
@@ -26,8 +26,8 @@ cd CAD/src/printplate && make PRINTER=mini   # AMF and gcode for printing
 - `make` first symlinks the `.ini` profiles for `PRINTER` (`mini`, `edee`, `ender3`, `mlab3d`) into `CAD/slicing/` and deletes them at the end. Edit profiles in the submodule, not there.
 - `OPENSCAD_BIN`, `SLIC3R_BIN` and `BLENDER_BIN` select the binaries `processor3D` runs.
 - CI renders everything with the release of our OpenSCAD fork named in `.github/actions/setup/action.yml` (`openscad-release`).
-- The fork cannot export AMF, which `processor3D` needs for slicing. For `printplate/`, put `python3 <repo>/utils/openscad_amf.py` before the OpenSCAD command in `OPENSCAD_BIN`.
-- Previews need the `blender` branch of `processor3D`, printable files the `PrusaSlicer` branch.
+- Use the `openscad-3mf` branch of `processor3D`. It converts the `//@` directives to `slicer_modifier()` of the fork and slices a 3MF; older branches need AMF, which the fork cannot export.
+- `SKIP="<name> ..."` leaves files out of `make`. CI uses it for printplates that do not fit the printer (`skip` in `printable_files.yml`); any other failed file fails the job.
 - Both workflows share `.github/actions/setup`, which reads the private repositories with the `GITHUBPAT` secret.
 
 ### Single parts and checks

@@ -1,6 +1,8 @@
 VPATH = $(SRC_DIR)
 
-SOURCES=$(wildcard $(SRC_DIR)/*.scad)
+# Names of files (without .scad) that should not be processed
+SKIP?=
+SOURCES=$(filter-out $(SKIP:%=$(SRC_DIR)/%.scad), $(wildcard $(SRC_DIR)/*.scad))
 AMF_TARGETS=$(patsubst $(SRC_DIR)/%.scad, $(AMF_DIR)/%.amf, $(SOURCES))
 GCD_TARGETS=$(patsubst $(SRC_DIR)/%.scad, $(GCD_DIR)/%.gcode, $(SOURCES))
 

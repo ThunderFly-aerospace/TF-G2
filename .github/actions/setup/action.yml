@@ -7,16 +7,10 @@ inputs:
     required: true
   processor3d-ref:
     description: Branch, tag or commit of processor3D
-    required: true
-  yagv-ref:
-    description: Branch, tag or commit of yagv
-    required: true
+    default: openscad-3mf
   openscad-release:
     description: Release of https://github.com/ThunderFly-aerospace/openscad with the AppImage to use
     default: '2026_12_23'
-  python-packages:
-    description: Additional packages from PyPI
-    default: ''
 
 runs:
   using: composite
@@ -51,14 +45,11 @@ runs:
       shell: bash
       env:
         PROCESSOR3D_REF: ${{ inputs.processor3d-ref }}
-        YAGV_REF: ${{ inputs.yagv-ref }}
-        PACKAGES: ${{ inputs.python-packages }}
       run: |
         cd "$RUNNER_TEMP"
         python3 -m venv "$RUNNER_TEMP/venv"
-        # shellcheck disable=SC2086
-        "$RUNNER_TEMP/venv/bin/pip" install stlsort lxml $PACKAGES \
-          "git+https://github.com/ThunderFly-aerospace/yagv@$YAGV_REF" \
+        "$RUNNER_TEMP/venv/bin/pip" install \
+          "git+https://github.com/ThunderFly-aerospace/yagv" \
           "git+ssh://git@github.com/ThunderFly-aerospace/processor3D.git@$PROCESSOR3D_REF"
         echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 

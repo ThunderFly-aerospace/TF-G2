@@ -39,8 +39,6 @@ jobs:
         uses: ./.github/actions/setup
         with:
           token: ${{ secrets.GITHUBPAT }}
-          processor3d-ref: blender
-          yagv-ref: master
 
       - name: Remove old outputs
         run: rm -f CAD/png/*.png CAD/stl/*.stl
