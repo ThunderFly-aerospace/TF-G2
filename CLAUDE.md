@@ -26,7 +26,7 @@ cd CAD/src/printplate && make PRINTER=mini   # 3MF and gcode for printing
 - `make` first symlinks the `.ini` profiles for `PRINTER` (`mini`, `edee`, `ender3`, `mlab3d`) into `CAD/slicing/` and deletes them at the end. Edit profiles in the submodule, not there.
 - `OPENSCAD_BIN`, `SLIC3R_BIN` and `BLENDER_BIN` select the binaries `processor3D` runs.
 - CI renders everything with the release of our OpenSCAD fork named in `.github/actions/setup/action.yml` (`openscad-release`).
-- Use the `openscad-3mf` branch of `processor3D`. It converts the `//@` directives to `slicer_modifier()` of the fork and slices a 3MF; older branches need AMF, which the fork cannot export.
+- Use the `master` branch of `processor3D` (it is not the default branch on GitHub). It converts the `//@` directives to `slicer_modifier()` of the fork and slices a 3MF; other branches need AMF, which the fork cannot export.
 - `SKIP="<name> ..."` leaves files out of `make`. CI uses it for printplates that do not fit the printer (`skip` in `printable_files.yml`); any other failed file fails the job.
 - Both workflows share `.github/actions/setup`, which reads the private repositories with the `PAT` organization secret.
 
