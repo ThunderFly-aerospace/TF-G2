@@ -1,7 +1,4 @@
 assembly_rotorhead_complete.scad: \
-	../../parameters.scad \
-	../lib/stdlib/dimlines.scad \
-	../lib/stdlib/naca4.scad \
 	../../bolt_parameters.scad \
 	../../parameters.scad \
 	../888_1010.scad \
@@ -15,6 +12,9 @@ assembly_rotorhead_complete.scad: \
 	../888_4006.scad \
 	../888_4007.scad \
 	../888_4008.scad \
+	../888_4009.scad \
+	../888_4010.scad \
+	../888_4011.scad \
 	position/position_888_1010.scad \
 	position/position_888_1011.scad \
 	position/position_888_1012.scad \
@@ -30,8 +30,12 @@ assembly_rotorhead_complete.scad: \
 	../lib/TFSLOT01/CAD/src/lib/stdlib/curvedPipe/vector.scad \
 	../lib/TFSLOT01/CAD/src/lib/stdlib/naca4.scad \
 	../lib/TFSLOT01/CAD/src/tfslot_888_1001.scad \
+	../lib/polyScrewThread.scad \
 	../lib/stdlib/TextGenerator.scad \
+	../lib/stdlib/curvedPipe/curvedPipe.scad \
+	../lib/stdlib/curvedPipe/maths.scad \
+	../lib/stdlib/curvedPipe/moreShapes.scad \
+	../lib/stdlib/curvedPipe/vector.scad \
 	../lib/stdlib/dimlines.scad \
 	../lib/stdlib/naca4.scad \
-	../lib/stdlib/polyScrewThread_r1.scad \
 	../lib/stdlib/servos.scad \
