@@ -1,5 +1,7 @@
 include <bolt_parameters.scad>
 use <./src/lib/stdlib/naca4.scad>
+use <./src/lib/stdlib/curvedPipe/curvedPipe.scad>
+
 
 week = "77";  // dummy value for visual rendering not used for printing.
 
@@ -15,12 +17,12 @@ gliding_angle = 14;         // tenhle úhel by se zřejmě v budoucnu měl poč�
 
 ////Simoniny parametry pro nosník rotoru
 base_length = 290; //delka podlozky
-base_split_position = [0, 149, base_length];
-base_width = 70; //sirka podlozky - vnější šířka nosníku
-base_thickness = 3; //vyska podlozky
+base_split_position = [0, 145, base_length];
+base_width = 80; //sirka podlozky - vnější šířka nosníku
+base_thickness = 3.5; //vyska podlozky
 autopilot_base_thickness = 4; // vyska podlozky vysuzujici prostor pod autopilotem
 rantl_thickness = 3; //sirka steny podlozky
-rantl_height = 6.5;
+rantl_height = 2;
 niy=4; //pocet der podelne
 
 side_base_thickness = 0.2*6; // minimalni tlouska  u bocnic napr. sten
@@ -117,7 +119,7 @@ rotor_blade_part_list = [0, 50, 200, 350, 500];
 
 
 // vzdalenosti der pro kryty
-//platform_mount_points = [base_patern*5, base_patern*13, base_patern*17, base_patern*26];
+// platform_mount_points = [base_patern*5, base_patern*13, base_patern*17, base_patern*26];
 // Otvory pro pripevneni na platformu
 platform_mount_points = [base_patern*8, base_patern*26];
 
@@ -205,7 +207,19 @@ Servo_screw = 1.5;
 Servo_nut_height = 1;
 Servo_nut_diameter = 2.7;
 
-tail_pipe_d = 13.04;
+tail_pipe_d = 13.04;  // tail rudder tube diameter
+mount_tube_in_d=7.5;  // landing gear mount tube inner diameter
+mount_tube_out_d=10.0; // landing gear mount tube outer diameter
+skid_tube_d=6.0;  // landing gear skid tube outer diameter
+
+// landing gear and tail placement used in assembly/position
+skid_front_position = [44.5, -24.1];  // [x, z] of front mount tube, given by the hole in 888_2004
+skid_rear_position = [280, -25];      // [x, z] of rear mount tube, given by the hole in 888_2006
+skid_mount_tube_length = 320;         // FIXME estimated from photos in issue #128
+skid_height = 120;                    // FIXME estimated from photos in issue #128, mount tube axis to ground
+skid_angle = 70;                      // angle between mount tube and skid tube, same as in 888_2101
+// 888_3008 clamps the tail pipe above the rear mount tube
+tail_pipe_position_z = skid_rear_position[1] + tail_pipe_d/2 + mount_tube_out_d/2 + 1;
 
 // elevator parameters
 
@@ -245,13 +259,16 @@ maximum_printable_size = 150;
 
 // pylon_height = 250 - pylon_holder_side_mount_height;
 
-pylon_pipe_counterbore = 24;  // delka zapusteni pylonove tyce do dilu nahore
+pylon_pipe_counterbore = 22;  // delka zapusteni pylonove tyce do dilu nahore
 pylon_pipe_counterbore_bottom = 20;  // delka zapusteni pylonove tyce do dilu dole
-pylon_pipe_screw_distance_from_top_end =  17;
-pylon_pipe_screw_distance_from_bottom_end =  10;
+pylon_pipe_screw_distance_from_top_end =  15;
+pylon_pipe_screw_distance_from_bottom_end =  7.5;
+
+pylon_pipe_offset = -4.5;
+pylon_case_naca_profile = 0040;
 
 
-pylon_pipe_top_offset = 6; // Jak hluboko do TFSLOTU lze tycku pylonu zapustit..
+pylon_pipe_top_offset = 4.5; // Jak hluboko do TFSLOTU lze tycku pylonu zapustit..
 pylon_airfoil_shell_overlap = 3;  // presah profilu (krytu) pylonu a montaznich casti (spodnyi a horni objimka)
 
 pylon_pipe_d = 10.3;
@@ -287,11 +304,12 @@ free_flap_bearings_length=9.8;
 free_flap_bearings_outer_diameter=6.2;
 free_flap_bearings_ring_diameter=9;
 free_flap_bearings_ring_h=1.5;
-//free_flap_bearings_outer_diameter=3;
+
 free_flap_negativ_flap_limit=5;
 free_flap_bearing_add=4;
 free_flap_desk_add=1;
 free_flap_desk_h=2.5;
+free_flap_central_part_screw_cylinder_h=free_flap_desk_h+2;  // used by 888_4009_4_blades
 
 free_flap_delta_angle=-rotor_delta_angle;
 free_flap_blade_screw_distance=blade_mount_screw_distance;

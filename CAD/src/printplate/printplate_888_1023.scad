@@ -1,7 +1,7 @@
 //@set_slicing_config(../../slicing/default.ini)
 
+//autopilot and tail tube mount
 include <../../parameters.scad>
-use <../888_1019.scad>
+use <../888_1023.scad>
 
-888_1019();
-translate([15, 0, 0]) 888_1019();
+888_1023();

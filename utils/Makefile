@@ -1,6 +1,8 @@
 VPATH = $(SRC_DIR)
 
-SOURCES=$(wildcard $(SRC_DIR)/*.scad)
+# Names of files (without .scad) that should not be processed
+SKIP?=
+SOURCES=$(filter-out $(SKIP:%=$(SRC_DIR)/%.scad), $(wildcard $(SRC_DIR)/*.scad))
 AMF_TARGETS=$(patsubst $(SRC_DIR)/%.scad, $(AMF_DIR)/%.amf, $(SOURCES))
 GCD_TARGETS=$(patsubst $(SRC_DIR)/%.scad, $(GCD_DIR)/%.gcode, $(SOURCES))
 
@@ -11,7 +13,7 @@ NAME_PREFIX?=''
 SLIC3R_PROFILE?=''
 PROCESSOR3D_PARAM?=
 IMG_DIR?=''
-PRINTER?=edee
+PRINTER?=mini
 
 RED=" \e[91m "
 GRN=" \e[32m "
@@ -60,7 +62,7 @@ list-targets-amf:
 list-targets-gcd:
 	@echo "GCD_TARGETS:"
 	@echo " $(GCD_TARGETS)" | sed 's#  #\n  #g'
-	
+
 # gdefault: $(TARGETS)
 # $(GCD_DIR)/%.gcode: $(SRC_DIR)/%.scad
 # #     @echo ============== $<

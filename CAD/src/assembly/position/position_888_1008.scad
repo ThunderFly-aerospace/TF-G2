@@ -1,9 +1,10 @@
 //@set_slicing_config(../../slicing/default.ini)
 
-//dil pro pripevneni tazneho motoru
+// pylon cover
 include <../../../parameters.scad>
 use <../../888_1008.scad>
 
-translate([140+20, 0, pylon_holder_side_mount_height+pilot_height_separation + rantl_height])
-    translate([0, 0, -pylon_thickness])
-        888_1008();
+// sits in the groove of 888_1009; not used in full_assembly.scad
+// FIXME: 888_1008 is 140 mm long, only about 124 mm fits between 888_1009 and 888_1010
+translate([140+20, 0, 55 + 3 + pylon_pipe_counterbore_bottom - pylon_airfoil_shell_overlap])
+    888_1008();

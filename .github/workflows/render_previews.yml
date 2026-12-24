@@ -5,119 +5,75 @@ on:
     paths:
       - '**.scad'
       - '**.ini'
+      - '.github/workflows/render_previews.yml'
+      - '.github/actions/**'
+      - 'utils/**'
     branches:
-     - '*'
+      - '*'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+# Every run commits to its branch, so only the newest one is useful.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: ubuntu-20.04
-
-    env:
-      OPENSCAD_BIN: xvfb-run --auto-servernum ~/OpenSCAD.AppImage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v2
-      with:
-        token: ${{ secrets.GITHUBPAT }}
-        submodules: recursive
-    
-    - name: Checkout repository and set original GitHub token
-      uses: actions/checkout@v2
-      with:
-        token: ${{ github.token }}
-        
-    - name: Install requirements
-      run: |
-        uname -p
-        sudo apt update
-        sudo apt-get install libc-bin python3-setuptools xvfb
-        # HOW TO SPEED UP
-        # processor3d now can call it # FIXME: maybe we should prepare image for run multiple action instead of
-        # install requirements again in every job!
-        # see: https://docs.docker.com/build/ci/github-actions/share-image-jobs/
-        # even better reuse artifact (runner image) from previous run
-        # see: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
-        sudo apt-get install blender
-        sudo python3 -m pip install --upgrade pip
-        sudo python3 -m pip install stlsort lxml
-        sudo python3 -m pip install git+https://github.com/ThunderFly-aerospace/yagv
-        sudo python3 -m pip install git+https://${{ secrets.AUTH_USER }}:${{ secrets.GITHUBPAT }}@github.com/ThunderFly-aerospace/processor3D.git@blender
-        wget https://files.openscad.org/OpenSCAD-2021.01-x86_64.AppImage -O ~/OpenSCAD.AppImage
-        chmod +x ~/OpenSCAD.AppImage
-        ~/OpenSCAD.AppImage --version
-    
-    - name: Clean repo
-      run: |
-        rm CAD/png/*.png ||:
-        rm CAD/stl/*.stl ||:
-        rm CAD/amf/*.amf ||:
+      # Uses the default GITHUB_TOKEN, so the final commit does not start other workflows.
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-    - name: Make -d CAD/src
-      run: |
-        cd CAD/src
-        make
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender xvfb libgl1 libegl1 libopengl0
 
-    - name: Make -d CAD/src/assembly/position
-      run: |
-        cd CAD/src/assembly/position
-        make
+      - name: Set up CAD tools
+        uses: ./.github/actions/setup
+        with:
+          token: ${{ secrets.PAT }}
 
-    - name: Make -d CAD/src/assembly
-      run: |
-        cd CAD/src/assembly
-        make
+      - name: Remove old outputs
+        run: rm -f CAD/png/*.png CAD/stl/*.stl
 
-    - name: Upload a PNG Artifact
-      uses: actions/upload-artifact@v2.2.2
-      with:
-        name: 'render_png'
-        path: './**/*.png'
+      # STRICT= makes a failed part fail the job (utils/Makefile ignores errors by default),
+      # -k still builds the other parts, so that the log shows all the failures.
+      - name: Render parts
+        run: make -C CAD/src STRICT= -k
 
-    - name: Upload a STL Artifact
-      uses: actions/upload-artifact@v2.2.2
-      with:
-        name: 'render_stl'
-        path: './**/*.stl'
-        
-    - name: publish to git        
-      uses: stefanzweifel/git-auto-commit-action@v4
-      with:
-        commit_message: Automatic commit from workflow
-     
-  Update_blender:
-    needs: build
-    runs-on: ubuntu-20.04
-    steps:
-    - name: Checkout repository
-      uses: actions/checkout@v2
-#      with:
-#        token: ${{ secrets.GITHUBPAT }}
-#        submodules: recursive
-#    
-#    - name: Checkout repository and set original GitHub token
-#      uses: actions/checkout@v2
-#      with:
-#        token: ${{ github.token }}
-        
-    - name: install blender
-      run: |
-        sudo apt update
-        sudo apt-get install blender
+      - name: Render positioned parts
+        run: make -C CAD/src/assembly/position STRICT= -k
 
-    - name: Update blender
-      run: |
-        cd CAD/blender
-        ./update_blend_file.sh 
+      - name: Render assemblies
+        run: make -C CAD/src/assembly STRICT= -k
 
-    - name: Checkout repository and set original GitHub token
-      uses: actions/checkout@v2
+      - name: Update Blender model
+        run: |
+          cd CAD/blender
+          ./update_blend_file.sh
 
-    - name: publish to git        
-      uses: stefanzweifel/git-auto-commit-action@v4
-      with:
-        commit_message: Automatic commit from workflow            
-     
-        
+      - name: Upload PNG artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: render_png
+          path: |
+            CAD/png/*.png
+            doc/assembly_guide/img/*.png
+
+      - name: Upload STL artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: render_stl
+          path: CAD/stl/*.stl
+
+      - name: Commit outputs
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: Automatic commit from workflow

@@ -1,0 +1,68 @@
+name: Set up ThunderFly CAD tools
+description: Check out the submodules, install OpenSCAD (sets OPENSCAD_BIN), processor3D and yagv.
+
+inputs:
+  token:
+    description: Personal access token that can read the private ThunderFly repositories
+    required: true
+  processor3d-ref:
+    description: Branch, tag or commit of processor3D
+    default: master
+  openscad-release:
+    description: Release of https://github.com/ThunderFly-aerospace/openscad with the AppImage to use
+    default: '2026_12_23'
+
+runs:
+  using: composite
+  steps:
+    # The submodule URLs are git@github.com:...; rewrite them to HTTPS with the token.
+    - name: Check access to private repositories
+      shell: bash
+      env:
+        TOKEN: ${{ inputs.token }}
+      run: |
+        if [ -z "$TOKEN" ]; then
+          echo "::error::Secret PAT is empty."
+          exit 1
+        fi
+        base="https://x-access-token:$TOKEN@github.com/"
+        git config --global --add "url.$base.insteadOf" "git@github.com:"
+        git config --global --add "url.$base.insteadOf" "ssh://git@github.com/"
+        # Inside the repository, git would use the token stored by actions/checkout instead.
+        cd "$RUNNER_TEMP"
+        for repo in processor3D 3dprinter_configs PrintedRotor; do
+          if ! GIT_TERMINAL_PROMPT=0 git ls-remote -q "git@github.com:ThunderFly-aerospace/$repo.git" HEAD > /dev/null; then
+            echo "::error::Secret PAT cannot read ThunderFly-aerospace/$repo. Check that the token is valid and has access to it."
+            exit 1
+          fi
+        done
+
+    - name: Check out submodules
+      shell: bash
+      run: git submodule update --init --recursive --depth 1 --jobs 4
+
+    - name: Install Python tools
+      shell: bash
+      env:
+        PROCESSOR3D_REF: ${{ inputs.processor3d-ref }}
+      run: |
+        cd "$RUNNER_TEMP"
+        python3 -m venv "$RUNNER_TEMP/venv"
+        "$RUNNER_TEMP/venv/bin/pip" install \
+          "git+https://github.com/ThunderFly-aerospace/yagv" \
+          "git+ssh://git@github.com/ThunderFly-aerospace/processor3D.git@$PROCESSOR3D_REF"
+        echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+    - name: Install OpenSCAD
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RELEASE: ${{ inputs.openscad-release }}
+      run: |
+        mkdir "$RUNNER_TEMP/openscad"
+        cd "$RUNNER_TEMP/openscad"
+        gh release download "$RELEASE" --repo ThunderFly-aerospace/openscad --pattern 'OpenSCAD-*-x86_64.AppImage' --output openscad.AppImage
+        chmod +x openscad.AppImage
+        ./openscad.AppImage --appimage-extract > /dev/null
+        xvfb-run --auto-servernum "$PWD/squashfs-root/AppRun" --version
+        echo "OPENSCAD_BIN=xvfb-run --auto-servernum $PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"

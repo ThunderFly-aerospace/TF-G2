@@ -10,16 +10,15 @@ side_thickness = 3;
 motor_x_shift = engine_offset;
 motor_angle = engine_angle; //angle of proppler axis
 
-
 // nahled motoru
-/*if($preview)
+if($preview)
 %translate([motor_x_shift, 0, motor_holder_motor_height -(-rantl_height + base_thickness + 0.2)])
   rotate([0, -90 - motor_angle, 0]) translate([0, 0, thickness]) {
     cylinder(d = motor_diameter, h = 50);
     translate([0, 0, -20]) cylinder(d = 5, h = 50);
 
   }
-*/
+
 
 module 888_1002(motor_angle = motor_angle) translate([-5, 0, 0]) {
 //translate([0, -motor_holder_thickness/2, 0])
@@ -27,13 +26,13 @@ difference(){
 	union(){
   // zakladni tvar
 		hull(){
-  			translate([0, -base_width/2 - side_thickness, 0])
+translate([0, -base_width/2 - side_thickness, 0])
           cube([15, base_width + 2*side_thickness, pylon_holder_side_mount_height]);
 
         translate([0, -base_width/2 - side_thickness, 0])
           cube([25, base_width + 2*side_thickness, 10]);
 
-				translate([motor_x_shift-15, 0, 0])
+        translate([motor_x_shift-15, 0, 0])
           cylinder(d = 20, h=pylon_holder_side_mount_height);
 
         translate([motor_x_shift, 0, motor_holder_motor_height -(-rantl_height + base_thickness + 0.2)])
@@ -42,35 +41,61 @@ difference(){
 
         translate([0, 0,  (base_width + 2*side_thickness)/2])
           rotate([0, 90 - motor_angle, 0])
-              cylinder(d=base_width + 2*side_thickness, h=thickness, $fn=100);
+              scale([1, 1, 1]) cylinder(d=base_width + 2*side_thickness, h=thickness, $fn=100);
 
 		}
 	}
 
     // Otvory pro pripevneni a vetrani motoru
     translate([motor_x_shift, 0, motor_holder_motor_height -(-rantl_height + base_thickness + 0.2)])
-      rotate([0, 90 - motor_angle, 0]) rotate([0, 0, 45]){
+      rotate([0, 90 - motor_angle, 0]) rotate([0, 0, 90]){
 
-        cylinder(d=13, h=20, $fn=100);
+        difference(){
+          cylinder(d=23, h=20, $fn=100);
+
+          for(x = [1,2,3,4])
+            rotate([0, 0, 90*x+45])
+              translate([0, 25/2, 0])
+                cylinder(d = 7.5, h = 20, $fn=20);
+        }
 
         for(x = [1,2,3,4])
           rotate([0, 0, 90*x+45])
             translate([0, 25/2, 0])
               cylinder(d = M3_screw_diameter, h = 20, $fn=20);
 
-        for(x = [1,2,3,4])
-          rotate([0, 0, 90*x])
-            translate([0, 25/2, 0])hull(){
-              translate([1.5, 0, 0]) cylinder(d = M6_screw_diameter, h = 20, $fn=20);
-              translate([-1.5, 0, 0]) cylinder(d = M6_screw_diameter, h = 20, $fn=20);
-            }
+        for(x = [1,2]){
+          hull(){
+            rotate([0, 0, 90*x])
+              translate([0, 25/2, 0]){
+                  translate([1.5, -1, 0]) cylinder(d = 8, h = 20, $fn=20);
+                  translate([-1.5, -1, 0]) cylinder(d = 8, h = 20, $fn=20);
+              }
+
+              
+              rotate([0, 0, 90*(x +2) ])
+                translate([0, 25/2, 0]){
+                  translate([1.5, -1, 0]) cylinder(d = 8, h = 20, $fn=20);
+                  translate([-1.5, -1, 0]) cylinder(d = 8, h = 20, $fn=20);
+              }
+          }
+        }
     	}
 
+        
+    // Odlehcovaci otvory
+    
+    hull(){
+        translate([40, 0, 14]) rotate([90, 0, 0])cylinder(d=13, h=100, center=true);
+        translate([20, 0, 14]) rotate([90, 0, 0])cylinder(d=13, h=100, center=true);
+    }
+        
+        
 		//shell zip holder
-
-		translate([motor_x_shift + thickness, 0, motor_holder_motor_height - motor_diameter/2])
-      rotate([0, 45 - motor_angle, 0])
-        cube([5,8,6], center = true);
+    if(0)
+  		translate([motor_x_shift + thickness, 0, motor_holder_motor_height - motor_diameter/2])
+        rotate([0, 45 - motor_angle, 0])
+          cube([5,8,6], center = true);
 
     // spodni vyrez - odlehceni
     hull(){
@@ -79,16 +104,15 @@ difference(){
             cylinder(d = 20-thickness, h=10);
     }
 
+    // Odecet vritrniho prostoru. Tam, kde je motor
     difference(){
   		hull(){
 	  			translate([-0.1, -base_width/2+thickness*1.5, thickness*2])
-	  				cube([thickness*8, base_width-thickness*3, pylon_holder_side_mount_height*0.8]);
+	  				cube([thickness*5, base_width-thickness*3, pylon_holder_side_mount_height*0.8]);
 
 
 					translate([-0.1, -base_width/2+thickness*1.5, thickness*2])
-	  				cube([thickness*10, base_width-thickness*3, motor_holder_side_mount_height*0.8]);
-
-
+	  				cube([thickness*8, base_width-thickness*3, motor_holder_side_mount_height*0.8]);
 
 					translate([0, 0,  pylon_holder_side_mount_height*1.2])
 	          rotate([0, 90 - motor_angle, 0])
@@ -115,29 +139,24 @@ difference(){
 	// limit holder size from top
   hull(){
     translate([-1,- base_width, motor_holder_side_mount_height + rantl_height/2 + 1.5*M3_screw_diameter])
-      cube([30, base_width*2, 2*motor_holder_side_mount_height]);
+      cube([40, base_width*2, 2*motor_holder_side_mount_height]);
 
-		translate([motor_x_shift-motor_holder_side_mount_height/2, 0,  pylon_holder_side_mount_height*1.2])
+		translate([motor_x_shift-motor_holder_side_mount_height/10, 0,  pylon_holder_side_mount_height*1.2])
 			rotate([90, 0 - motor_angle, 0])
 					cylinder(d= motor_holder_side_mount_height, h=base_width, center = true,  $fn=100);
 	}
 
 	// limit holder from back
-
 	translate([-15, -base_width/2 - side_thickness, 0])
         cube([15, base_width + 2*side_thickness, pylon_holder_side_mount_height]);
 
   // Srouby do bocnic
-  for(z = [[motor_holder_side_mount_height+rantl_height/2, 0, 6], [rantl_height/2, 0, 10], [rantl_height/2, 10, 10]])
+  for(z = [[motor_holder_side_mount_height+rantl_height/2, 0, 6], [rantl_height*2/2, 0, 10], [rantl_height*2/2, 10, 10]])
 		translate([5+z[1], 0, z[0]])
 			rotate([90, 0, 0]){
-				cylinder(d = M3_screw_diameter, h = base_width+10, $fn = 30, center = true);
-		    translate([0, 0, (base_width-z[2])/2 - 3])
-          cylinder(d = M3_nut_diameter, h = 6, $fn = 6, center = true);
+				cylinder(d = plastic_screw_diameter, h = base_width+10, $fn = 30, center = true);
         translate([0, 0,(base_width)/2  +rantl_thickness+0.1 + side_base_thickness])
           cylinder(d = M3_head_diameter, h = 6, $fn = 30, center = true);
-				translate([0, 0,-(base_width-z[2])/2 + 3])
-          cylinder(d = M3_nut_diameter, h = 6, $fn = 6, center = true);
         translate([0, 0,-(base_width)/2  -rantl_thickness-0.1 - side_base_thickness])
           cylinder(d = M3_head_diameter, h = 6, $fn = 30, center = true);
 				}
@@ -148,9 +167,9 @@ difference(){
     mirror([0, m, 0])
       translate([motor_protective_frame_x_shift, 0, motor_protective_frame_z_base]){
         translate([0, 0, 10])
-          cube([motor_protective_frame_beam_width, motor_protective_frame_width, 20], center=true);
+          cube([motor_protective_frame_beam_width+0.5, motor_protective_frame_width, 20], center=true);
         translate([0, motor_protective_frame_width/2-motor_protective_frame_plug_thickness/2, 0])
-          cube([motor_protective_frame_beam_width, motor_protective_frame_plug_thickness, motor_protective_frame_plug_length*2], center=true);
+          cube([motor_protective_frame_beam_width+0.5, motor_protective_frame_plug_thickness, motor_protective_frame_plug_length*2], center=true);
       }
 
   if($preview)
@@ -168,10 +187,10 @@ difference(){
     for(m = [0,1])
       mirror([0, m, 0])
         translate([-0.1, -base_width/2 -0.1, -0.1]){
-            cube([25.1, rantl_thickness+0.3, rantl_height+1]);
+            cube([25.1, rantl_thickness+0.3, rantl_height*2+1]);
 
           hull(){
-            cube([10+0.5, rantl_thickness+0.3, rantl_height+1]);
+            cube([10+0.5, rantl_thickness+0.3, rantl_height*2+1]);
             cube([10+0.5, 0.1, rantl_height+4]);
           }
       }
@@ -179,12 +198,12 @@ difference(){
 
 
 // popisky
-  translate([21, base_width/2+rantl_thickness, 8])
+  translate([20, base_width/2+rantl_thickness, 23])
     rotate([90, 0, 180])
       linear_extrude(0.5)
         text(str(week), size = 6);
 
-  translate([12, -base_width/2-rantl_thickness, 8])
+  translate([12, -base_width/2-rantl_thickness, 23])
     rotate([90, 0, 0])
       linear_extrude(0.5)
         text(str(motor_angle), size = 6);
