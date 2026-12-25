@@ -52,8 +52,8 @@ module tail_vertical_bottom(){
         }
 
     rotate([0, -rudder_inclination, 0])
-     translate([depth_max - rudder_depth -15, 0, -1.3*height_bottom_part])
-        cylinder(d = 2.5, h = 2*height_bottom_part, $fn = 20);
+     translate([rudder_axis_x, 0, rudder_axis_bottom])
+        cylinder(d = rudder_axis_d, h = rudder_axis_top - rudder_axis_bottom, $fn = 20);
 
 
         // kostky na pripevneni smerovky

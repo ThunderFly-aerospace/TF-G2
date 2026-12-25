@@ -70,6 +70,7 @@ Things that are easy to miss:
 - `pylon_pipe_length` in `parameters.scad` sets the height of the rotor head in the assembly and the length of the printed pylon cover 888_1008.
 - Newer OpenSCAD versions skip `assign()` and `polyhedron(triangles=)` with only a warning, which silently removes geometry. Use `let()` and `faces`. `lib/polyScrewThread.scad` is a fixed copy of the `stdlib` file for this reason.
 - Some modules take `draft` (default usually `true`), which lowers facet counts. Printplates should pass `draft=false`.
+- `rudder_axis_*` in `parameters.scad` set the holes in 888_3001/3002/3004 and the length of the carbon rod.
 - `week` in `parameters.scad` is a dummy value for the text embossed on parts.
 
 ### processor3D directives

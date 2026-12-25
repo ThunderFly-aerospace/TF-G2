@@ -114,8 +114,8 @@ plast_screw_mount=2;
 
         // Otvor pro svislou osu
         rotate([0, -rudder_inclination, 0])
-            translate([depth_max - rudder_depth - 15, 0, -2.3*below_height])
-                cylinder(d = 2.5, h = height_bottom_part, $fn = 20);
+            translate([rudder_axis_x, 0, rudder_axis_bottom])
+                cylinder(d = rudder_axis_d, h = height_bottom_part, $fn = 20);
 
         // krabice pro servo
         translate([60, 1, 0]) union(){

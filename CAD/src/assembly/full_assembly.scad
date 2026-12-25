@@ -48,3 +48,4 @@ include <position/position_888_3007.scad>
 include <position/position_888_3008.scad>
 include <position/position_tailPipe.scad>
 include <position/position_888_3000.scad>
+include <position/position_rudder_axis.scad>

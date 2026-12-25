@@ -42,8 +42,8 @@ module tail_rudder(servo_hand = true, axis = true){
         // hole for rotation axis
         if(axis == true)
         rotate([0, -rudder_inclination, 0])
-            translate([depth_max - rudder_depth - 15, 0, -1.3*height_bottom_part])
-              cylinder(d = 2.6, h = 2*height_bottom_part+rudder_below+1, $fn = 60);
+            translate([rudder_axis_x, 0, -1.3*height_bottom_part])
+              cylinder(d = rudder_axis_d + 0.1, h = 2*height_bottom_part+rudder_below+1, $fn = 60);
     }
 
     // servo hand

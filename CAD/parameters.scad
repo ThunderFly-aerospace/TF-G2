@@ -226,6 +226,8 @@ skid_flare = 15;                      // FIXME estimated from photos in issue #1
 skid_bend_radius = 23;                // bend radius of the skid tube axis, given by the tube bender
 // 888_3008 clamps the tail pipe above the rear mount tube
 tail_pipe_position_z = skid_rear_position[1] + tail_pipe_d/2 + mount_tube_out_d/2 + 1;
+// common origin of 888_3001, 888_3002 and 888_3004, tail pipe hole in 888_3001 is 17 mm below it
+tail_position = [650, 0, tail_pipe_position_z + 17];
 
 // elevator parameters
 
@@ -240,6 +242,15 @@ rudder_inclination = 25;
 
 below_rudder_height = 30;
 rudder_depth = 60;
+
+// Rudder axis, carbon rod in blind holes of 888_3001 (bottom) and 888_3002 (top), 888_3004 turns on it.
+// Positions are along the axis, which is inclined by rudder_inclination.
+rudder_axis_d = 2.5;                                      // hole diameter, FIXME check against the real rod
+rudder_axis_x = rudder_depth_max - rudder_depth - 15;
+rudder_axis_bottom = -2.3*below_rudder_height;            // bottom of the hole in 888_3001
+rudder_axis_top = 0.7*height_bottom_part;                 // end of the hole in 888_3002
+rudder_axis_clearance = 1;                                // the rod is shorter, so that the parts can be closed
+rudder_axis_length = rudder_axis_top - rudder_axis_bottom - rudder_axis_clearance;
 
 tail_airfoil_n = 80;
 
