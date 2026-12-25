@@ -224,10 +224,25 @@ skid_height = 120;                    // FIXME estimated from photos in issue #1
 skid_angle = 70;                      // angle between mount tube and skid tube, hole in 888_2101
 skid_flare = 15;                      // FIXME estimated from photos in issue #128, lean of the skid legs away from each other, hole in 888_2101
 skid_bend_radius = 23;                // bend radius of the skid tube axis, given by the tube bender
-// 888_3008 clamps the tail pipe above the rear mount tube
-tail_pipe_position_z = skid_rear_position[1] + tail_pipe_d/2 + mount_tube_out_d/2 + 1;
-// common origin of 888_3001, 888_3002 and 888_3004, tail pipe hole in 888_3001 is 17 mm below it
-tail_position = [650, 0, tail_pipe_position_z + 17];
+// The tail pipe is held below the fuselage by two clamps, which fix its position and inclination:
+// 888_3007 in front, screwed between the side panels to a free hole of the battery case row, the pipe is below the screws,
+// 888_3008 at the back on the rear mount tube, the pipe is below it.
+tail_pipe_length = 500;
+tail_pipe_front_screw = [180, -10];   // [x, z] of the 888_3007 screws, hole in 888_1003 behind the battery case
+tail_pipe_front_offset = 10;          // pipe axis below the screws in 888_3007
+tail_pipe_rear_offset = tail_pipe_d/2 + mount_tube_out_d/2 + 1; // pipe axis below the mount tube in 888_3008
+tail_pipe_overhang = 5;               // FIXME estimated, pipe in front of the axis of 888_3007
+tail_pipe_clamps = skid_rear_position - tail_pipe_front_screw;
+// inclination of the pipe, negative lowers the tail
+tail_pipe_angle = asin((tail_pipe_front_offset - tail_pipe_rear_offset)/norm(tail_pipe_clamps)) + atan2(tail_pipe_clamps[1], tail_pipe_clamps[0]);
+// distance between the clamps along the pipe
+tail_pipe_clamp_distance = sqrt(pow(norm(tail_pipe_clamps), 2) - pow(tail_pipe_front_offset - tail_pipe_rear_offset, 2));
+// point of the pipe axis in 888_3007, origin of the tail
+tail_pipe_origin = [tail_pipe_front_screw[0] + tail_pipe_front_offset*sin(tail_pipe_angle), 0,
+                    tail_pipe_front_screw[1] - tail_pipe_front_offset*cos(tail_pipe_angle)];
+// common origin of 888_3001, 888_3002 and 888_3004 relative to tail_pipe_origin, along the pipe;
+// tail pipe hole in 888_3001 is 17 mm below it and 42.6 mm deep
+tail_position = [tail_pipe_length - tail_pipe_overhang - 42.6, 0, 17];
 
 // elevator parameters
 
