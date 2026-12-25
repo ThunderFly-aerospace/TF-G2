@@ -7,7 +7,7 @@ use <../../888_4011.scad>
 rotor_collective = 1.5;  // 888_4010 variant, see printplates
 
 // free-flap hub sits on the top of 888_4008, see position_888_4008.scad
-translate([175, 0, 289.3 + 4]) rotate([0, 0, 90]) {
+translate([175, 0, rotor_head_position_z + 69.35]) rotate([0, 0, 90]) {
     888_4009();
     translate([0, 0, -3]) 888_4011();
 

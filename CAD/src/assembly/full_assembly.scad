@@ -21,13 +21,15 @@ include <position/position_888_1003.scad>
 include <position/position_888_1006.scad>
 include <position/position_888_1018.scad>
 include <position/position_motor.scad>
+include <position/position_propeller.scad>
 include <position/position_screw_01.scad>
 include <position/position_screw_02.scad>
 include <position/position_screw_03.scad>
 
-// pylon, without the cover 888_1008
+// pylon
 include <position/position_888_1007.scad>
 include <position/position_888_1007_silentblocks.scad>
+include <position/position_888_1008.scad>
 include <position/position_888_1009.scad>
 include <position/position_888_1009_pipes.scad>
 

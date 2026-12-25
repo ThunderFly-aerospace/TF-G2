@@ -65,8 +65,9 @@ Number groups: `1xxx` fuselage, motor mount, pylon, rotor head and battery case;
 Things that are easy to miss:
 
 - `888_1018.scad` and `888_1018_short_wide.scad` both define `module 888_1018()`. The assembly uses the short, wide one, while `printplate_888_1018_4s_5000.scad` uses the other.
-- Several parts are superseded variants that are still in the tree: `888_2002`/`888_2003` (old legs and wheel), `888_4002`-`888_4007` (old rotor hub), `888_3006` (collides with the rear skid tube, use `888_3007` and `888_3008`), `888_1008` (pylon cover, too long for the current pylon).
-- Values marked `FIXME` next to `skid_*` in `parameters.scad` are estimated from photos in issue #128.
+- Several parts are superseded variants that are still in the tree: `888_2002`/`888_2003` (old legs and wheel), `888_4002`-`888_4007` (old rotor hub), `888_3006` (collides with the rear skid tube, use `888_3007` and `888_3008`).
+- Values marked `FIXME` next to `skid_*` and `propeller_*` in `parameters.scad` are estimates (photos in issue #128, FlightGear model). They affect only the assembly.
+- `pylon_pipe_length` in `parameters.scad` sets the height of the rotor head in the assembly and the length of the printed pylon cover 888_1008.
 - Newer OpenSCAD versions skip `assign()` and `polyhedron(triangles=)` with only a warning, which silently removes geometry. Use `let()` and `faces`. `lib/polyScrewThread.scad` is a fixed copy of the `stdlib` file for this reason.
 - Some modules take `draft` (default usually `true`), which lowers facet counts. Printplates should pass `draft=false`.
 - `week` in `parameters.scad` is a dummy value for the text embossed on parts.

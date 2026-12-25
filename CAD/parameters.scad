@@ -177,6 +177,10 @@ pylon_holder_side_mount_height = base_patern*4.5;
 
 engine_angle = 0; // ongle of engine axis relative to fuselage main axis
 engine_diameter = 55;
+// propeller, used only in assembly/position
+propeller_d = 280;       // FIXME check the real one; radius 0.14 m is in the FlightGear model of TF-G2
+propeller_pitch = 140;   // FIXME estimate
+
 engine_offset = 53;			// Posun motoru v ose X (dopredu)
 
 
@@ -272,6 +276,9 @@ pylon_case_naca_profile = 0040;
 pylon_pipe_top_offset = 4.5; // Jak hluboko do TFSLOTU lze tycku pylonu zapustit..
 pylon_airfoil_shell_overlap = 3;  // presah profilu (krytu) pylonu a montaznich casti (spodnyi a horni objimka)
 
+// length of the pylon tube, sets the height of the rotor head and the length of the cover 888_1008
+pylon_pipe_length = 163;
+
 pylon_pipe_d = 10.3;
 pylon_suspension_height = 150;
 pylon_pipe_top_dist = 0;
@@ -290,6 +297,18 @@ pylon_height = 180 + 50 - pylon_holder_side_mount_height;
 airspeed_width = 35;
 airspeed_naca = 0004;
 airspeed_dist = 20;
+
+// pylon and rotor head placement, everything follows from pylon_pipe_length
+pylon_position = [160, 0, 55];  // origin of 888_1009
+pylon_pipe_position_z = pylon_position[2] + 2;  // bottom of the hole in 888_1009
+// origin of 888_1010, the tube reaches the bottom of its hole
+rotor_head_position_z = pylon_pipe_position_z + pylon_pipe_length + airspeed_dist/2 + 0.1 - pylon_pipe_top_offset;
+// cover 888_1008 between the grooves in 888_1009 and 888_1010
+pylon_cover_clearance = 0.1;
+pylon_cover_position_z = pylon_position[2] + 3 + pylon_pipe_counterbore_bottom - pylon_airfoil_shell_overlap;
+pylon_cover_length = rotor_head_position_z - airspeed_dist/2 + pylon_pipe_top_offset - pylon_pipe_counterbore
+                     + pylon_airfoil_shell_overlap - pylon_cover_position_z - pylon_cover_clearance;
+
 
 
 // Parametry k akumulatoru

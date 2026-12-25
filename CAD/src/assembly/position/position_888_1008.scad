@@ -4,7 +4,6 @@
 include <../../../parameters.scad>
 use <../../888_1008.scad>
 
-// sits in the groove of 888_1009; not used in full_assembly.scad
-// FIXME: 888_1008 is 140 mm long, only about 124 mm fits between 888_1009 and 888_1010
-translate([140+20, 0, 55 + 3 + pylon_pipe_counterbore_bottom - pylon_airfoil_shell_overlap])
+// sits in the grooves of 888_1009 and 888_1010
+translate([pylon_position[0], 0, pylon_cover_position_z])
     888_1008();

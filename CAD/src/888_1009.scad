@@ -136,14 +136,14 @@ module pylon_pipes(d = pylon_pipe_d, below = 10, above = 10, shift=2){
     // zadni prava
     translate([0, 0, 0])
         translate([0, 0, -below + shift])
-            cylinder(d = d, h = 163+below+above, $fn=20);
+            cylinder(d = d, h = pylon_pipe_length+below+above, $fn=20);
 }
 
 color("gray") pylon_pipes(below=0, above=0);
 
 888_1009_bottom();
 %translate([0, 0, -8]) 888_1007();
-%rotate([0, 0, 180]) translate([0, 0, -13.5+180+3]) 888_1010();
+%rotate([0, 0, 180]) translate([0, 0, rotor_head_position_z - pylon_position[2]]) 888_1010();
 %translate([0, 0, -8]) pylon_silentblocks();
 
 

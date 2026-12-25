@@ -17,6 +17,8 @@ for(i=[0, 180])
   rotate(i)
     rotate([90, rotor_blade_AOA, 0]) translate([-rotor_blade_depth/4, 0, -rotor_blade_length-11.5]) 888_4001(); */
 
+// the heights below come from the time when the origin of 888_1010 was at 223.95 mm
+translate([0, 0, rotor_head_position_z - 223.95]) {
     for(r = [180, 0])
         translate([183, 0, 250+30-4])
             rotate([0, 0, r])
@@ -48,3 +50,4 @@ for(i=[0, 180])
     translate([183, 0, 250+30-4.5+15-17.5])
     rotate([180, 0, 90])
         888_4008();
+}
