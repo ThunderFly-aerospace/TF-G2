@@ -221,7 +221,8 @@ skid_front_position = [44.5, -24.1];  // [x, z] of front mount tube, given by th
 skid_rear_position = [280, -25];      // [x, z] of rear mount tube, given by the hole in 888_2006
 skid_mount_tube_length = 320;         // FIXME estimated from photos in issue #128
 skid_height = 120;                    // FIXME estimated from photos in issue #128, mount tube axis to ground
-skid_angle = 70;                      // angle between mount tube and skid tube, same as in 888_2101
+skid_angle = 70;                      // angle between mount tube and skid tube, hole in 888_2101
+skid_flare = 15;                      // FIXME estimated from photos in issue #128, lean of the skid legs away from each other, hole in 888_2101
 skid_bend_radius = 23;                // bend radius of the skid tube axis, given by the tube bender
 // 888_3008 clamps the tail pipe above the rear mount tube
 tail_pipe_position_z = skid_rear_position[1] + tail_pipe_d/2 + mount_tube_out_d/2 + 1;

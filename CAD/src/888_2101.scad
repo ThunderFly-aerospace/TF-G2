@@ -1,11 +1,32 @@
 include <../parameters.scad>
 
 
-module 888_2101(draft=true) // Skid holder
+// lean: 1 front holder, -1 rear holder. The skid legs lean away from each other by skid_flare.
+// side: 1 left holder, -1 right holder (mirrored).
+// The position (FL, FR, RL, RR) is engraved in the flat outer end, which lies on the print bed.
+module 888_2101(draft=true, lean=1, side=1) // Skid holder
+{
+    label = str(lean > 0 ? "F" : "R", side > 0 ? "L" : "R");
+    label_depth = 0.5;  // first layer 0.3 + one 0.2 layer
+
+    difference()
+    {
+        mirror([0, side > 0 ? 0 : 1, 0])
+            888_2101_body(draft=draft, lean=lean);
+
+        // upright and readable from outside on the mounted holder
+        translate([-1.6, 0, -mount_tube_out_d*1.5 + label_depth])
+            rotate(side > 0 ? [180, 0, 0] : [0, 180, 0])
+                linear_extrude(label_depth + 1)
+                    text(label, size=4, font="Liberation Sans:style=Bold", halign="center", valign="center");
+    }
+}
+
+module 888_2101_body(draft=true, lean=1)
 {
     tube_l=mount_tube_out_d*3;
     tube_screw_l=tube_l/2;
-    sm_t_angle=70;
+    sm_t_angle=skid_angle;
     joint_d=mount_tube_out_d*1.5;
     joint_h=joint_d;
     tube_hole=3*joint_d;
@@ -38,12 +59,13 @@ module 888_2101(draft=true) // Skid holder
 
           //tenká trubka nohy
           translate([0,0,-joint_h/2])
-              rotate([sm_t_angle,0,0])
+              rotate([sm_t_angle,0,lean*skid_flare])
                   cylinder(d=skid_tube_d,h=tube_hole, center=true,$fn=circle_fn);
 
           // prorez tenké trubky
-          translate([joint_d+skid_tube_d/2-global_clearance,0,-joint_h/2 ])
-              rotate([90+sm_t_angle,0,0])
+          translate([0,0,-joint_h/2])
+              rotate([90+sm_t_angle,0,lean*skid_flare])
+                  translate([joint_d+skid_tube_d/2-global_clearance,0,0])
                   cube([2*joint_d,joint_d,4*global_clearance], center = true);
 
           //šroubek tenké trubky
