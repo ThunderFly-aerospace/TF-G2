@@ -111,8 +111,7 @@ module part_888_1003(){
 			translate([x, -base_thickness+rantl_height/3*2, -0.1])
 				cylinder(d = plastic_screw_trought_diameter, h = 15, center = true, $fn = 50);
 
-		for(x = [30:10:30])
-			translate([x, rantl_height/2, -0.1])
+		translate([motor_holder_side_screw[0], motor_holder_side_screw[1], -0.1])
 				cylinder(d = plastic_screw_trought_diameter, h = 15, center = true, $fn = 50);
 
 

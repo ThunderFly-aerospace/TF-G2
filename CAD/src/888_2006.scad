@@ -1,7 +1,25 @@
 include <../parameters.scad>
 use <888_1003.scad>
+use <../mount_tube_clamp.scad>
 
 module part_888_2006(draft=true)
+{
+    difference()
+    {
+        union()
+        {
+            part_888_2006_plate(draft);
+            // thicker lip of the clamp around the screw head
+            translate([291.5, skid_rear_position[1] - 10, 4.5])
+                cube([9.5, 9.4, 2.7]);
+        }
+        translate([skid_rear_position[0], skid_rear_position[1], 0])
+            mount_tube_clamp_cut(mount_tube_out_d, 17, 4.2,
+                plastic_screw_diameter, plastic_screw_trought_diameter + 0.2, plastic_screw_head + 0.2);
+    }
+}
+
+module part_888_2006_plate(draft=true)
 {
     top_leg_screw_pos_x=270;
     top_leg_screw_pos_y=-10;

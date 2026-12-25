@@ -1,4 +1,5 @@
 include <../parameters.scad>
+use <../mount_tube_clamp.scad>
 use <888_1003.scad>
 
 
@@ -112,6 +113,25 @@ fiberglass_gear_oblique_angle = (fiberglass_gear_whole ? 10 :   0); // sikma cas
 //}
 // FIXME: správné umístění
 module part_888_2004(draft, add_fiberglass_gear=false, long_slider=false){
+    difference(){
+        union(){
+            part_888_2004_plate(draft, add_fiberglass_gear, long_slider);
+            // lip of the clamp under the mount tube
+            translate([26.1, skid_front_position[1] - mount_tube_out_d/2 - 3.5, 1.2])
+                cube([37, 4.1, 5.8]);
+            // same height up to the slit, so that the lip lies on the print bed in one piece with the plate
+            translate([26.1, skid_front_position[1] - mount_tube_out_d/2 - 3.5, 4.5])
+                cube([37, 7.9, 2.5]);
+            translate([36.4, skid_front_position[1] - 1, 4.5])
+                cube([8, 2, 2.5]);
+        }
+        translate([skid_front_position[0], skid_front_position[1], 0])
+            mount_tube_clamp_cut(mount_tube_out_d, 15.4, 4.1,
+                plastic_screw_diameter, plastic_screw_trought_diameter + 0.2, plastic_screw_head + 0.2);
+    }
+}
+
+module part_888_2004_plate(draft, add_fiberglass_gear=false, long_slider=false){
     union(){
 difference(){
     translate([start_x + additional_x_move, start_y + additional_y_move, 6])
@@ -155,13 +175,15 @@ difference(){
 
 
     // dolni rada
-	for(x = [20:10:base_length])
-	  translate([x, -base_thickness+rantl_height/3*2, -0.1 + additional_thickness])
+	// same positions as in 888_1003, the first screw also holds the motor holder
+	for(p = concat([motor_holder_side_screw], [for(x = [40:10:base_length]) [x, -base_thickness+rantl_height/3*2]]))
+	  translate([p[0], p[1], -0.1 + additional_thickness])
     {
         translate([0, 0, -additional_thickness/2])
       	    cylinder(d = plastic_screw_trought_diameter, h = 10 - (M3_head_height + 1.2 + layer_thickness ) + additional_thickness, center = true, $fn = 50);
-        translate([0,0,4.6])
-            cylinder(d = M3_head_diameter, h = M3_head_height + 0.2, $fn = 30, center = true);
+        // open up to the outer face, also through the raised frame
+        translate([0,0,4.6 - (M3_head_height + 0.2)/2])
+            cylinder(d = M3_head_diameter, h = 10, $fn = 30);
     }
 
 

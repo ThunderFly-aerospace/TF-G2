@@ -173,6 +173,7 @@ motor_holder_height = base_patern * 5;
 motor_holder_thickness = 3.5;
 motor_holder_motor_height = 25;
 motor_holder_side_mount_height = base_patern*2.5;
+motor_holder_side_screw = [30, rantl_height/2]; // [x, y] of the lower rear screw of 888_1002 in the side 888_1003, above the row of the base screws
 pylon_holder_side_mount_height = base_patern*4.5;
 
 engine_angle = 0; // ongle of engine axis relative to fuselage main axis
