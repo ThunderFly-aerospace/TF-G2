@@ -29,6 +29,12 @@ module part_888_1011(){
     rotate([0, 90, 0])
         translate([-(axis_diameter + 2*wall)/2, 0, -50])
             cylinder(h = 100, d = axis_diameter, $fn=25);
+
+    // week of production, bottom face beside the axis holes
+    translate([5, 3.6, 0.5])
+        rotate([180, 0, 0])
+            linear_extrude(1)
+                text(str(week), size=3, font="Liberation Sans:style=Bold", halign="center", valign="center");
     }
 
     //rotate([0, 90, 0]) if($preview) $cylinder(d = M3_screw_diameter, h = 35, center = true);

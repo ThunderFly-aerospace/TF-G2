@@ -260,6 +260,12 @@ module part_888_1012(draft = true){
         rotate([90, 0, 0])
           cylinder(d = M2_nut_diameter, h = rod_y_distance - 2* Bwall, center = true, $fn=6);
 
+     // week of production, back face lying on the print bed
+    translate([-rod_size/2 + 0.5, -11, bearing_outer_diameter/2 + Bwall + 13])
+        rotate([90, 0, -90])
+            linear_extrude(1)
+                text(str(week), size = 5, font="Liberation Sans:style=Bold", halign="center", valign="center");
+
      // Odečtení kvádru patřícího ke sloupku
     translate([-rod_size/2-0.005, -bearing_outer_diameter/2 - Bwall-PridavnaSirkaNaSpojeniDilu/2-0.005, -BaseThickness-0.005])
                 cube([bearing_outer_diameter+0.01, bearing_outer_diameter + Bwall*2 +PridavnaSirkaNaSpojeniDilu+0.01, bearing_outer_diameter + Bwall*2+3+0.01]);

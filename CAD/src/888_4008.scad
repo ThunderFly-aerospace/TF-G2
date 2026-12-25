@@ -160,6 +160,12 @@ module part_888_4008(draft = true){
 
 
 
+              // week of production, bottom face between the rotor nut and the screw hole
+              translate([4.3, 5.1, 0.4])
+                  rotate([180, 0, 0])
+                      linear_extrude(1)
+                          text(str(week), size = 3, font="Liberation Sans:style=Bold", halign="center", valign="center");
+
               // rotor axis
               cylinder(d = M3_screw_diameter+0.1, h = 3* thickness+starter_top_h, center = true, $fn = 20);
               // Rotor nut

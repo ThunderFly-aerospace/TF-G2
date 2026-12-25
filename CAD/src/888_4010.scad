@@ -193,6 +193,12 @@ difference()
         translate([blade_first_screw+blade_d+blade_screw_distance/2, 0, (2*blade_holder_h+blade_h)/2-0.5])
           linear_extrude(4)
                 text(str(colective), size = 4, halign="center", valign="center");
+
+        // week of production, at the end of the holder where the load is the lowest
+        translate([blade_d+blade_holder_l-2.9, 0, (2*blade_holder_h+blade_h)/2-0.5])
+          rotate([0,0,90])
+            linear_extrude(4)
+                text(str(week), size = 4, halign="center", valign="center");
     }
 
     //zabroušení usazení a díra pro osu
