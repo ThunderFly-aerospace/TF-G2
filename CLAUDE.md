@@ -66,7 +66,10 @@ Things that are easy to miss:
 
 - `888_1018.scad` and `888_1018_short_wide.scad` both define `module part_888_1018()`. The assembly uses the short, wide one, while `printplate_888_1018_4s_5000.scad` uses the other.
 - Several parts are superseded variants that are still in the tree: `888_2002`/`888_2003` (old legs and wheel), `888_4002`-`888_4007` (old rotor hub), `888_3006` (collides with the rear skid tube, use `888_3007` and `888_3008`).
-- Values marked `FIXME` next to `skid_*` and `propeller_*` in `parameters.scad` are estimates (photos in issue #128, FlightGear model). They affect only the assembly.
+- Values marked `FIXME` in `parameters.scad` (`skid_*`, `propeller_*`, `tail_pipe_overhang`, `rudder_axis_d`) are estimates (photos in issue #128, FlightGear model). Most affect only the assembly, but `skid_flare` also sets the holes in the printed 888_2101 and `rudder_axis_d` those in 888_3001/3002/3004.
+- The tail pipe hangs under the fuselage and descends aft by about 10°: 888_3007 holds its front end, 888_3008 clamps it below the rear skid tube. `tail_pipe_angle`, `tail_pipe_origin` and `tail_position` are computed from these two mounts; the positions of all tail parts use them.
+- `lib/TFSLOT01` points to its branch `TF-G2_warnings`, not to the branch named in `.gitmodules`, so `git submodule update --remote` would lose the fixes. Push submodule commits before this repository (`git push --recurse-submodules=check`).
+- `assembly/yasim_assembly.scad` is obsolete and its warnings (`rotor_head`, `part_888_2002`) in the CI log are known.
 - `pylon_pipe_length` in `parameters.scad` sets the height of the rotor head in the assembly and the length of the printed pylon cover 888_1008.
 - Newer OpenSCAD versions skip `assign()` and `polyhedron(triangles=)` with only a warning, which silently removes geometry. Use `let()` and `faces`. `lib/polyScrewThread.scad` is a fixed copy of the `stdlib` file for this reason.
 - Some modules take `draft` (default usually `true`), which lowers facet counts. Printplates should pass `draft=false`.
