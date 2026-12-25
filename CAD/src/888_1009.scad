@@ -13,7 +13,7 @@ module part_888_1009_bottom() {
     translate([pylon_silentblocks_base_distance/2, 0, 0])
         rotate([0, 0, 90])
             linear_extrude(2+0.5)
-                text(week, halign="center", valign="center", size=4);
+                text(str(week), halign="center", valign="center", size=4);
     difference(){
         union(){
             difference(){
