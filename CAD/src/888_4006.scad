@@ -1,6 +1,6 @@
 include <../parameters.scad>
 
-module 888_4006(hole_diameter=3)
+module part_888_4006(hole_diameter=3)
 {
     angle_between_blades = 360 / rotor_blades_count;
     shaft_diameter = M3_screw_diameter;
@@ -45,4 +45,4 @@ module 888_4006(hole_diameter=3)
     }
 }
 
-888_4006();
+part_888_4006();

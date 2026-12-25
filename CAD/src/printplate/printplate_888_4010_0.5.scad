@@ -8,8 +8,8 @@ collective=0.5;
 
 translate([0,-dst2,free_flap_blade_w/2])
     rotate([90-collective,0,0,])
-        888_4010(collective);
+        part_888_4010(collective);
 
 translate([0,dst2,free_flap_blade_w/2])
     rotate([90-collective,0,0,])
-        888_4010(collective);
+        part_888_4010(collective);

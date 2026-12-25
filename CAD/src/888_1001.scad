@@ -6,7 +6,7 @@ release_servo = 0;
 use_myxa = 1;
 use_xt60_flange = 1;
 
-module 888_1001(){
+module part_888_1001(){
     translate([0, 0, -base_thickness - rantl_height/2])
     difference(){
             union(){
@@ -157,7 +157,7 @@ module 888_1001(){
         text(str(week), size = 5);
 }
 
-// module 888_1001_part(part = 0){
+// module part_888_1001_part(part = 0){
 //     x0 = base_split_position[part];
 //     length = base_split_position[part+1] - base_split_position[part];
 
@@ -166,27 +166,27 @@ module 888_1001(){
 //             translate([x0, -base_width/2, -10])
 //                 translate([-2, 0, 0])
 //                     cube([length, base_width+10, base_thickness+30]);
-//             888_1001();
+//             part_888_1001();
 //         }
 // }
 
-module 888_1001_part_0(){
+module part_888_1001_part_0(){
     x0 = base_split_position[1];
     difference(){
-        888_1001();
-        888_1001_crop(offset = 0.15);
+        part_888_1001();
+        part_888_1001_crop(offset = 0.15);
     }
 }
 
-module 888_1001_part_1(){
+module part_888_1001_part_1(){
     x0 = base_split_position[1];
     intersection(){
-        888_1001();
-        888_1001_crop(offset = -0.15);
+        part_888_1001();
+        part_888_1001_crop(offset = -0.15);
     }
 }
 
-module 888_1001_crop_visualisation(offset = 0){
+module part_888_1001_crop_visualisation(offset = 0){
     %for (i=base_split_position) {
         translate([i, 0, 0])
             union(){
@@ -198,7 +198,7 @@ module 888_1001_crop_visualisation(offset = 0){
 }
 
 
-module 888_1001_crop(offset = 0) translate([base_split_position[1], 0, -10]) {
+module part_888_1001_crop(offset = 0) translate([base_split_position[1], 0, -10]) {
             translate([3-offset, -50, 0]) cube([300, 100, 20]);
             for(y = [-3:3]) translate([0, 15*y, 0]){
                 translate([0, 0, 0]) scale([1, 1.2, 1]) cylinder(d=5+offset, h=20, $fn=30);
@@ -207,7 +207,7 @@ module 888_1001_crop(offset = 0) translate([base_split_position[1], 0, -10]) {
 
 }
 
-888_1001();
+part_888_1001();
 //888_1001_crop_visualisation();
 //888_1001_crop(offset = 0);
 
@@ -215,7 +215,7 @@ module 888_1001_crop(offset = 0) translate([base_split_position[1], 0, -10]) {
 base_splitter_length = 45;
 base_splitter_thickness = 2;
 
-module 888_1001_splitter(){
+module part_888_1001_splitter(){
     translate([base_split_position[1], 0, 0]) difference() {
         union(){
         translate([-base_splitter_length/2, -base_width/2+2, -5-base_splitter_thickness])

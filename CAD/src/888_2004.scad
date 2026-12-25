@@ -111,7 +111,7 @@ fiberglass_gear_oblique_angle = (fiberglass_gear_whole ? 10 :   0); // sikma cas
 //}
 //}
 // FIXME: správné umístění
-module 888_2004(draft, add_fiberglass_gear=false, long_slider=false){
+module part_888_2004(draft, add_fiberglass_gear=false, long_slider=false){
     union(){
 difference(){
     translate([start_x + additional_x_move, start_y + additional_y_move, 6])
@@ -147,7 +147,7 @@ difference(){
             translate([-0.1, suspension_bow_diameter/2 - join_height - M3_screw_diameter/2, -4+join_height - additional_width])
                 cylinder(d=mount_tube_out_d, h = 8 + cover_rantl_thickness + 0.2,$fn=60);
         };
-    888_1003();
+    part_888_1003();
 
     // clear bottom
     translate([0, -50, -0.5])
@@ -246,5 +246,5 @@ difference(){
 /*translate([start_x + additional_x_move, start_y + additional_y_move, 12.2+ additional_thickness])
     rotate ([0,90,0])
         puvodni_koncovka();*/
-*888_1003();
-888_2004(true,false,false);
+*part_888_1003();
+part_888_2004(true,false,false);

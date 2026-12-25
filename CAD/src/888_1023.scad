@@ -20,7 +20,7 @@ rantl = 0.5;
 rantl_height = 2;
 screw_column = 4.3;
 
-module 888_1023(){
+module part_888_1023(){
 
     box_height = 0.8+gps_conn_height+gps_pcb_height+gps_patch_height;
     box_width = gps_pcb_width+0.5+2;
@@ -50,4 +50,4 @@ module 888_1023(){
 
 
 
-888_1023();
+part_888_1023();

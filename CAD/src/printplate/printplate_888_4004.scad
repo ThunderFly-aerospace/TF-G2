@@ -5,5 +5,5 @@ include <../../parameters.scad>
 
 use <../888_4004.scad>
 
-translate([0, 15, 0]) 888_4004();
-translate([0, -10, 0]) 888_4004();
+translate([0, 15, 0]) part_888_4004();
+translate([0, -10, 0]) part_888_4004();

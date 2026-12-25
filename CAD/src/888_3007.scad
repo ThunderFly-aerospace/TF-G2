@@ -2,7 +2,7 @@
 
 include<../parameters.scad>
 
-module 888_3007()
+module part_888_3007()
 {
     w=base_width;    
     d=tail_pipe_d;
@@ -54,4 +54,4 @@ module 888_3007()
 }
 
 
-888_3007();
+part_888_3007();

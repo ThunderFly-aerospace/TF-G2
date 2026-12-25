@@ -1,6 +1,6 @@
 include<../parameters.scad>
 
-module 888_3008()
+module part_888_3008()
 {
     d1=tail_pipe_d;
     d2=mount_tube_out_d;
@@ -73,4 +73,4 @@ module 888_3008()
     }
 }
 
-888_3008();
+part_888_3008();

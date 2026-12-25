@@ -3,5 +3,5 @@
 include <../../parameters.scad>
 use <../888_4006.scad>
 
-888_4006(-0.5);
-translate([0, -22, 0]) 888_4006(-0.5);
+part_888_4006(-0.5);
+translate([0, -22, 0]) part_888_4006(-0.5);

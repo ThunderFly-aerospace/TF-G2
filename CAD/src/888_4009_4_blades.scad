@@ -1,7 +1,7 @@
 include <../parameters.scad>
  
 
-module 888_4009_4_blades()
+module part_888_4009_4_blades()
 {
 
 ax_length=free_flap_ax_length;
@@ -167,4 +167,4 @@ cylinder(d=M3_screw_diameter,h=10, center=true, $fn=circle_fn);
 
 }
 
-888_4009_4_blades();
+part_888_4009_4_blades();

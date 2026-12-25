@@ -20,7 +20,7 @@ if($preview)
   }
 
 
-module 888_1002(motor_angle = motor_angle) translate([-5, 0, 0]) {
+module part_888_1002(motor_angle = motor_angle) translate([-5, 0, 0]) {
 //translate([0, -motor_holder_thickness/2, 0])
 difference(){
 	union(){
@@ -174,7 +174,7 @@ translate([0, -base_width/2 - side_thickness, 0])
 
   if($preview)
     %translate([motor_protective_frame_x_shift, 0, motor_protective_frame_z_base]) rotate([0, -90, 0])
-      888_1004();
+      part_888_1004();
 
 // Vyrez na zapusteni bocnic
     for(m = [0,1])
@@ -218,6 +218,6 @@ translate([0, -base_width/2 - side_thickness, 0])
 }
 
 difference(){
-  888_1002();
+  part_888_1002();
 //  translate([30, 0, 0]) cube(100);
 }

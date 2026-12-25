@@ -5,4 +5,4 @@ include <../../../parameters.scad>
 use <../../888_3008.scad>
 
 translate([skid_rear_position[0], 0, tail_pipe_position_z])
-    rotate([0, 90, 0]) 888_3008();
+    rotate([0, 90, 0]) part_888_3008();

@@ -1,7 +1,7 @@
 include <../parameters.scad>
 
 
-module 888_4011(thickness=2)
+module part_888_4011(thickness=2)
 {
     h=thickness;
     l=55;
@@ -46,4 +46,4 @@ module 888_4011(thickness=2)
     }
 }
 
-888_4011();
+part_888_4011();

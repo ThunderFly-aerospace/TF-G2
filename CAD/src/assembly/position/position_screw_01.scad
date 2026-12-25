@@ -2,7 +2,7 @@
 
 
 include <../../../parameters.scad>
-include <../../lib/NopSCAD/lib.scad>
+use <../../../fasteners.scad>
 
 for(m = [1, 0]) mirror([0, m, 0])
 for (p = [
@@ -14,6 +14,6 @@ for (p = [
   for(x = p[1])
   translate([base_patern*x, base_width/2 + 1.5 , p[0]*base_patern ])
     rotate([-90, 0, 0]) {
-      screw(M3_dome_screw, 8);
-      translate([0, 0, -5]) nut(M3_nut);
+      m3_dome_screw(8);
+      translate([0, 0, -5]) m3_nut();
     }

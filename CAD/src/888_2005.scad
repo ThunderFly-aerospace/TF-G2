@@ -88,9 +88,9 @@ over_lem = 3.5;
 over_thickness = 3;
 over_thickness_middle = 1;
 over_margin = -2;
-1001_margin = 0.2;
+margin_1001 = 0.2;
 // FIXME: správné umístění
-module 888_2005_base(draft){
+module part_888_2005_base(draft){
     
     // spodni vyrez - odlehceni
 translate([11, -13.2, -35])
@@ -123,14 +123,14 @@ translate([26.5, -29.2 - over_bottom - move_down, -73-over_height])
 
 }
 
-module 888_2005(draft){
+module part_888_2005(draft){
     difference(){
-        888_2005_base(draft);
+        part_888_2005_base(draft);
         mirror_copy(){
-            888_2004(draft,fiberglass_gear, true);
+            part_888_2004(draft,fiberglass_gear, true);
         }
         // horni vyrezy na 1001        
-translate([10-1001_margin, -3-base_thickness-1001_margin, -70])
+translate([10-margin_1001, -3-base_thickness-margin_1001, -70])
   cube([35,base_thickness+1,70]);
     }
 }
@@ -146,7 +146,7 @@ translate([10-1001_margin, -3-base_thickness-1001_margin, -70])
         puvodni_koncovka();*/
 *translate([30.1, -3.2, -35])
   rotate ([-90,180,0])
-    888_1002();
-*888_1003();
-*888_2004();
-888_2005(true);
+    part_888_1002();
+*part_888_1003();
+*part_888_2004();
+part_888_2005(true);

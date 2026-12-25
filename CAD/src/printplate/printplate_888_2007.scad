@@ -2,4 +2,4 @@
 include <../../parameters.scad>
 use <../888_2007.scad>
 
-888_2007();
+part_888_2007();

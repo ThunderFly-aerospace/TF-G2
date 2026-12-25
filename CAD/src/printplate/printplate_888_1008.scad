@@ -4,4 +4,4 @@
 include <../../parameters.scad>
 use <../888_1008.scad>
 
-888_1008();
+part_888_1008();

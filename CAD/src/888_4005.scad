@@ -1,6 +1,6 @@
 include <../parameters.scad>
 
-module 888_4005(){
+module part_888_4005(){
 
     angle_between_blades = 360 / rotor_blades_count;
 	blade_holder_widh = blade_mount_width;
@@ -86,4 +86,4 @@ module 888_4005(){
         }
 }
 
-888_4005();
+part_888_4005();

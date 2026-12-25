@@ -5,4 +5,4 @@ include <../../parameters.scad>
 use <../888_1002.scad>
 
 rotate([0,0,90])
-  888_1002(motor_angle = -3);
+  part_888_1002(motor_angle = -3);

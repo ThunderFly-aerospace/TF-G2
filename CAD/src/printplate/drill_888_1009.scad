@@ -5,4 +5,4 @@ include <../../parameters.scad>
 use <../888_1009.scad>
 
 rotate([90, 0, 0])
-888_1009_drill();
+part_888_1009_drill();

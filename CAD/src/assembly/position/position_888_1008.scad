@@ -6,4 +6,4 @@ use <../../888_1008.scad>
 
 // sits in the grooves of 888_1009 and 888_1010
 translate([pylon_position[0], 0, pylon_cover_position_z])
-    888_1008();
+    part_888_1008();

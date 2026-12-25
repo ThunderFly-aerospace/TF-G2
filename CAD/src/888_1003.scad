@@ -18,7 +18,7 @@ sides_split_coordinations = [
 ];
 
 
-module 888_1003_outline(battery_case_start_x = 25, battery_length = 150){
+module part_888_1003_outline(battery_case_start_x = 25, battery_length = 150){
 		projection()
 			difference(){
 				union(){
@@ -89,19 +89,19 @@ module 888_1003_outline(battery_case_start_x = 25, battery_length = 150){
 }
 
 
-module 888_1003(){
+module part_888_1003(){
 	difference(){
 		union(){
 			linear_extrude(side_base_thickness)
-				888_1003_outline();
+				part_888_1003_outline();
 
 			difference(){
 				linear_extrude(3)
 					offset(delta=0)
-						888_1003_outline();
+						part_888_1003_outline();
 				linear_extrude(3.1)
 					offset(delta=-0.4*3)
-						888_1003_outline();
+						part_888_1003_outline();
 			}
 		}
 
@@ -159,23 +159,23 @@ module 888_1003(){
 }
 
 
-888_1003();
+part_888_1003();
 
 //888_1003_outline();
 
-module 888_1003_part(part = 0){
+module part_888_1003_part(part = 0){
 
     x0 = sides_split_coordinations[part][0][0];
     //length = sides_split_positions[part+1] - sides_split_positions[part];
 
     translate([-x0, 0, 0])
 	    intersection(){
-	        888_1003_crop(part);
-	        888_1003();
+	        part_888_1003_crop(part);
+	        part_888_1003();
 	    }
 }
 
-module 888_1003_crop_visualisation(){
+module part_888_1003_crop_visualisation(){
     %for (i=sides_split_positions) {
         translate([i - front_overlap, 20, 0])
             cube([0.01, 80, 10], center = true);
@@ -195,7 +195,7 @@ module 888_1003_crop_visualisation(){
 	// }
 }
 
-module 888_1003_crop(i, offset=0.1){
+module part_888_1003_crop(i, offset=0.1){
 
 		arr = concat(sides_split_coordinations[i], sides_split_coordinations[i+1] );
 

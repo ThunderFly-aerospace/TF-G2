@@ -1,7 +1,7 @@
 include <../parameters.scad>
 use <888_1003.scad>
 
-module 888_2006(draft=true)
+module part_888_2006(draft=true)
 {
     top_leg_screw_pos_x=270;
     top_leg_screw_pos_y=-10;
@@ -37,7 +37,7 @@ module 888_2006(draft=true)
           intersection(){
             translate([top_leg_screw_pos_x-x_border,-box_h+(height_above_top_leg_screw+top_leg_screw_pos_y),0])
                     cube([length,box_h,thickness*2]);
-            888_1003();
+            part_888_1003();
           }
         }
         /*translate([260,0,0])
@@ -91,4 +91,4 @@ module 888_2006(draft=true)
     }
 }
 
-888_2006();
+part_888_2006();

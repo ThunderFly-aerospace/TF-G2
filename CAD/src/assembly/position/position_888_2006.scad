@@ -12,5 +12,5 @@ for(x = [1, 0])
 		translate([0, -base_width/2, 0])
 			rotate([90, 0, 0])
 			{
-		    888_2006();
+		    part_888_2006();
 			}

@@ -1,4 +1,4 @@
-module 666_1033(){
+module part_666_1033(){
 
     curvedPipe([        //body ohybu
                 [60,0,100],
@@ -11,6 +11,6 @@ module 666_1033(){
                 6,
                 4);
 }
-666_1033();
+part_666_1033();
 
 include <../parameters.scad>

@@ -34,7 +34,7 @@ module mirror_copy(v=[1,0,0])
     mirror(v) children();
 }
 
-module 888_2002(){
+module part_888_2002(){
     //spodní ořez
     difference(){
     union(){
@@ -186,6 +186,6 @@ module 888_2002(){
 }
 
 difference(){
-  888_2002();
+  part_888_2002();
 //  translate([0,100,-30]) rotate([0,0,180]) cube(150);
 }

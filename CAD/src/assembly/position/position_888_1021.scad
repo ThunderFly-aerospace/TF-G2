@@ -9,4 +9,4 @@ use <../../888_1021.scad>
 //translate([0, battery_case_start_x + 70, -bellow])
 
 color("gray")
-    888_1021();
+    part_888_1021();

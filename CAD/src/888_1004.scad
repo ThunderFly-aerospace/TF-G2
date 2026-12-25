@@ -4,7 +4,7 @@ include <../parameters.scad>
 
 $fn = $preview? 20:30;
 
-module 888_1004(){
+module part_888_1004(){
 
 
 	for(y = [-1, 1])
@@ -21,4 +21,4 @@ module 888_1004(){
 }
 
 
-rotate([0, -90, 0]) 888_1004();
+rotate([0, -90, 0]) part_888_1004();

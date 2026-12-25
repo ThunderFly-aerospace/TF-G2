@@ -12,4 +12,4 @@ module mirror_copy(v=[1,0,0])
 mirror_copy([1, 0, 0])
   rotate ([180,0,0])
     translate([-250,0,0])
-      888_2006(draft=false);
+      part_888_2006(draft=false);

@@ -8,7 +8,7 @@ module mirror_copy(v=[1,0,0])
     mirror(v) children();
 }
 
-module 888_1018(battery_case_height = 0, battery_case_start_x = 25, battery_width = 48, battery_case_wall = 0.4*3, battery_height = 42, battery_length = 165, balancer_clip = true, draft=true)
+module part_888_1018(battery_case_height = 0, battery_case_start_x = 25, battery_width = 48, battery_case_wall = 0.4*3, battery_height = 42, battery_length = 165, balancer_clip = true, draft=true)
 {
     translate([battery_length/2-10, 0, -battery_height])
         rotate([0, 0, -90])
@@ -91,7 +91,6 @@ module 888_1018(battery_case_height = 0, battery_case_start_x = 25, battery_widt
       hull(){
 
         ribbon_hole = base_width/2 - battery_width/2-5*battery_case_wall;
-        echo(ribbon_hole);
         translate([-battery_length/2, battery_width/2  + 1.5*battery_case_wall + ribbon_hole/2, -ribbon_hole/2 - M3_screw_diameter/2 - M3_nut_diameter/2 ])
             rotate([0,90,0])
                 cylinder(d=ribbon_hole, h=battery_length, $fn=30);
@@ -105,4 +104,4 @@ module 888_1018(battery_case_height = 0, battery_case_start_x = 25, battery_widt
     //%translate([0, 0, -battery_height/2 + 0.75])
     //    cube([battery_length, battery_width, battery_height], center = true);
 }
-888_1018();
+part_888_1018();

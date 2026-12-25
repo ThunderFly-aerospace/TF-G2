@@ -7,7 +7,7 @@ payloadself_rantl_thickness = 1;
 payloadself_height = 5;
 payloadself_length = 130;
 
-module 888_1006(){
+module part_888_1006(){
 translate([0, 0, -rantl_height/2-base_thickness])
     difference(){
             union(){
@@ -70,4 +70,4 @@ translate([0, 0, -rantl_height/2-base_thickness])
     }
 }
 
-888_1006();
+part_888_1006();

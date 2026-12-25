@@ -34,7 +34,7 @@ for(pl = [[skid_front_position, 1], [skid_rear_position, -1]]) let(p = pl[0], le
         // side: 1 left (-y), -1 right (+y)
         for(side = [1, -1])
             translate([0, -side*skid_mount_tube_length/2, 0])
-                rotate([-side*90, 0, 0]) 888_2101(lean = lean, side = side);
+                rotate([-side*90, 0, 0]) part_888_2101(lean = lean, side = side);
     }
 
 // one tube with two bends

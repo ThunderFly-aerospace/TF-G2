@@ -14,7 +14,7 @@ gps_conn_height = 6;
 gps_pcb_height = 1.6;
 gps_patch_height = 4.5;
 
-module 888_1022(){
+module part_888_1022(){
 
     box_height = 0.8+gps_conn_height+gps_pcb_height+gps_patch_height;
     box_width = gps_pcb_width+0.5+2;
@@ -63,4 +63,4 @@ module 888_1022(){
 
 
 //%pylon_pipes();
-888_1022();
+part_888_1022();

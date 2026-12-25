@@ -1,7 +1,7 @@
 include <../parameters.scad>
 include <lib/polyScrewThread.scad>
 
-module 888_4008(draft = true){
+module part_888_4008(draft = true){
 
 // TODO: Je potreba procistit parametry, po predelani na spulku zde urcite mnoho parametru je nevyuzitych. Pripadne je okomentovat. [Roman, 2020/11]
 
@@ -57,7 +57,6 @@ module 888_4008(draft = true){
                 union(){
                     difference()
                     {
-                            echo(top_thickness+starter_top_h+rpm_sensor_h)
                             union()
                             {
                                 cylinder(r1 = rotor_center_r, d2=starter_rope_d, h = top_thickness+starter_top_h, $fn = draft?rpm_sensor_count:120);
@@ -214,10 +213,10 @@ module 888_4008(draft = true){
 }
 
 
-888_4008($preview);
+part_888_4008($preview);
 
 /*intersection()
 {
-    888_4008(false);
+    part_888_4008(false);
     cube([50,50,50]);
 }*/

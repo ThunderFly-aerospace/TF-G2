@@ -1,6 +1,6 @@
 include <../parameters.scad>;
 
-module 888_4004() {
+module part_888_4004() {
 	blade_screws_distance = (16.47+11.86)/2;
     angle_between_blades = 360 / rotor_blades_count;
 	screw_diameter = blade_mount_screw;
@@ -68,4 +68,4 @@ module 888_4004() {
 	}
 }
 
-888_4004();
+part_888_4004();

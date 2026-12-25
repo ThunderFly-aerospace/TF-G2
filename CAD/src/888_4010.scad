@@ -1,7 +1,7 @@
 include <../parameters.scad>
 
 
-module 888_4010(colective=1.5)
+module part_888_4010(colective=1.5)
 {
 
 ax_length=free_flap_ax_length;
@@ -230,11 +230,11 @@ difference()
 
 /*intersection()
 {
-    888_4010();
+    part_888_4010();
     translate([0,46,0])
         rotate([0,0,free_flap_delta_angle])
             cube([100,100,100], center=true);
 }*/
 
-888_4010();
+part_888_4010();
 

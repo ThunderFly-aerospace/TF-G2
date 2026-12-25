@@ -3,4 +3,4 @@
 include <../../parameters.scad>
 use <../888_1004.scad>
 $fn=100;
-    888_1004();
+    part_888_1004();

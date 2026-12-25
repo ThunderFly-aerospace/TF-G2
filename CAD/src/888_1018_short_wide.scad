@@ -12,7 +12,7 @@ module mirror_copy(v=[1,0,0])
 function pack_length(count,d,space) = count*d+(count-1)*space+(d+space)/2;
 function pack_height(d,space) = d+sqrt(d*d-((d+space)/2)*((d+space)/2));
  
-module 18650_8_pack(space=10,d=18.5,h=65)
+module battery_18650_8_pack(space=10,d=18.5,h=65)
 {
     color("green")
     {             
@@ -26,7 +26,7 @@ module 18650_8_pack(space=10,d=18.5,h=65)
     }
 }
 
-module 18650_8_pack_simple(d=18.5,h=65)
+module battery_18650_8_pack_simple(d=18.5,h=65)
 {
     color("green")
     {             
@@ -39,7 +39,7 @@ module 18650_8_pack_simple(d=18.5,h=65)
     }
 }
 
-module 888_1018(battery_case_height = 0, battery_case_start_x = 25, battery_width = 73, battery_case_wall = 0.4*3, battery_height = 39, battery_length = 76, balancer_clip = true, draft=true)
+module part_888_1018(battery_case_height = 0, battery_case_start_x = 25, battery_width = 73, battery_case_wall = 0.4*3, battery_height = 39, battery_length = 76, balancer_clip = true, draft=true)
 {
 
     translate([battery_length/2-10, battery_width*3/8, -battery_height])
@@ -135,7 +135,6 @@ module 888_1018(battery_case_height = 0, battery_case_start_x = 25, battery_widt
       hull(){
 
         ribbon_hole = base_width/2 - battery_width/2-5*battery_case_wall;
-        echo(ribbon_hole);
         translate([-battery_length/2, battery_width/2  + 1.5*battery_case_wall + ribbon_hole/2, -ribbon_hole/2 - M3_screw_diameter/2 - M3_nut_diameter/2 ])
             rotate([0,90,0])
                 cylinder(d=ribbon_hole, h=battery_length, $fn=30);
@@ -170,7 +169,7 @@ echo(pheight);*/
 
 /*translate([-18.5*2,0,-18.5*3/2])
     rotate([90,0,0])
-        18650_8_pack_simple();*/
+        battery_18650_8_pack_simple();*/
         
 //888_1018(battery_width=70,battery_height=pheight+2,battery_length=plength+4);
-888_1018();
+part_888_1018();

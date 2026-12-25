@@ -5,7 +5,7 @@ use <888_1010.scad>
 
 
 
-module 888_1009_bottom() {
+module part_888_1009_bottom() {
     translate([-pylon_silentblocks_base_distance/2, 0, 0])
         rotate([0, 0, 180])
             linear_extrude(2+0.5)
@@ -141,13 +141,13 @@ module pylon_pipes(d = pylon_pipe_d, below = 10, above = 10, shift=2){
 
 color("gray") pylon_pipes(below=0, above=0);
 
-888_1009_bottom();
-%translate([0, 0, -8]) 888_1007();
-%rotate([0, 0, 180]) translate([0, 0, rotor_head_position_z - pylon_position[2]]) 888_1010();
+part_888_1009_bottom();
+%translate([0, 0, -8]) part_888_1007();
+%rotate([0, 0, 180]) translate([0, 0, rotor_head_position_z - pylon_position[2]]) part_888_1010();
 %translate([0, 0, -8]) pylon_silentblocks();
 
 
-module 888_1009_drill(){
+module part_888_1009_drill(){
 
   difference(){
     translate([-20/2, -7, -1])
@@ -216,5 +216,5 @@ module 888_1009_drill(){
 
 
 module pylon_assembly(){
-    888_1009_bottom();
+    part_888_1009_bottom();
 }

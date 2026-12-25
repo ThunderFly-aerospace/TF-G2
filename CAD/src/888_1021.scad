@@ -1,7 +1,7 @@
 // Vyztuzeni pod autopilota
 include <../parameters.scad>
 
-module 888_1021(){
+module part_888_1021(){
     base_thickness = autopilot_base_thickness+0.4;
     translate([base_length - base_patern*8, 0, 0])
         difference(){
@@ -30,4 +30,4 @@ module 888_1021(){
 }
 
 
-888_1021();
+part_888_1021();

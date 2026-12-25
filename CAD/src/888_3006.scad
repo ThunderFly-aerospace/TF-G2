@@ -1,7 +1,7 @@
 // Drzak ocasni tyce pod podlozkou
 
 include<../parameters.scad>
-module 888_3006(){
+module part_888_3006(){
     holder_wall_thickness = 2;
     offset=tail_pipe_d/2+holder_wall_thickness+1.45;
     mount_h=9;
@@ -39,4 +39,4 @@ module 888_3006(){
     }
 }
 
-888_3006();
+part_888_3006();

@@ -59,10 +59,10 @@ module tail_rudder(servo_hand = true, axis = true){
 
 tail_rudder();
 
-module 888_3004()
+module part_888_3004()
     tail_rudder();
 
-module 888_3004_modif_pipe(){
+module part_888_3004_modif_pipe(){
   difference(){
     rotate([0, -rudder_inclination, 0])
         translate([depth_max - rudder_depth - 15, 0,  -1.3*height_bottom_part])
@@ -73,14 +73,14 @@ module 888_3004_modif_pipe(){
   }
 }
 
-%888_3004_modif_pipe();
+%part_888_3004_modif_pipe();
 
 
-module 888_3004_modif_hand(){
+module part_888_3004_modif_hand(){
     translate([depth_max - rudder_depth, 0, 0]) hull(){
         translate([10, 0, 1]) cube([10, 2, 2], center = true);
         translate([0, 20, 0]) cylinder(d = 7, h=2, $fn=40);
     }
 }
 
-% 888_3004_modif_hand();
+% part_888_3004_modif_hand();

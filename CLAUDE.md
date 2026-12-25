@@ -39,7 +39,7 @@ OS=/home/kaklik/repos/TF/openscad/scripts/openscad-headless.sh; OUT=$(mktemp -d)
 $OS CAD/src/888_1007.scad -o $OUT/888_1007.stl --summary all
 ```
 
-Do not use `openscad` from `PATH` (2021.01): it skips the fork's extensions with only a warning. The full assembly takes seconds. Exit code is 0 even with warnings, so read the output or add `--hardwarnings`. "Variable names starting with digits" deprecations come from the `888_NNNN` module names and are expected.
+Do not use `openscad` from `PATH` (2021.01): it skips the fork's extensions with only a warning. The full assembly takes seconds. Exit code is 0 even with warnings, so read the output or add `--hardwarnings`. `assembly/full_assembly.scad` prints no warnings; keep it so, because it also prints lengths for the builder (`ECHO: "Rudder axis: cut ..."`).
 
 To get PNG views of an existing STL (it never compiles SCAD), run from `CAD/src`:
 
@@ -54,7 +54,7 @@ Output goes to the git-ignored `CAD/src/previews/`, with a JSON file giving boun
 
 Each part passes through up to three layers of `.scad` files:
 
-1. **`CAD/src/888_NNNN.scad`** defines the geometry as a module of the same name (`module 888_1003()`), often with helpers such as `888_1003_part(i)` for pieces split to fit the printer. The file also calls the module at the top level for preview.
+1. **`CAD/src/888_NNNN.scad`** defines the geometry as a module `part_888_NNNN` (`module part_888_1003()`; OpenSCAD deprecates names starting with a digit), often with helpers such as `part_888_1003_part(i)` for pieces split to fit the printer. The file also calls the module at the top level for preview.
 2. **`CAD/src/printplate/printplate_888_NNNN*.scad`** `use`s the part and lays it out for printing. Suffixes are print variants: split pieces (`1003a`), motor or blade angles (`1002_5`), battery packs (`1018_4s_5000`).
 3. **`CAD/src/assembly/position/position_888_NNNN.scad`** `use`s the part and places it in aircraft coordinates. `assembly/*.scad` only `include` these files; subsystems are switched by commenting includes in and out, so a part missing from a render is often just commented out. `assembly/full_assembly.scad` is the complete aircraft in its current configuration (wide fuselage, one-tube pylon, free-flap rotor, skid landing gear); update it when a part is replaced.
 
@@ -64,12 +64,13 @@ Number groups: `1xxx` fuselage, motor mount, pylon, rotor head and battery case;
 
 Things that are easy to miss:
 
-- `888_1018.scad` and `888_1018_short_wide.scad` both define `module 888_1018()`. The assembly uses the short, wide one, while `printplate_888_1018_4s_5000.scad` uses the other.
+- `888_1018.scad` and `888_1018_short_wide.scad` both define `module part_888_1018()`. The assembly uses the short, wide one, while `printplate_888_1018_4s_5000.scad` uses the other.
 - Several parts are superseded variants that are still in the tree: `888_2002`/`888_2003` (old legs and wheel), `888_4002`-`888_4007` (old rotor hub), `888_3006` (collides with the rear skid tube, use `888_3007` and `888_3008`).
 - Values marked `FIXME` next to `skid_*` and `propeller_*` in `parameters.scad` are estimates (photos in issue #128, FlightGear model). They affect only the assembly.
 - `pylon_pipe_length` in `parameters.scad` sets the height of the rotor head in the assembly and the length of the printed pylon cover 888_1008.
 - Newer OpenSCAD versions skip `assign()` and `polyhedron(triangles=)` with only a warning, which silently removes geometry. Use `let()` and `faces`. `lib/polyScrewThread.scad` is a fixed copy of the `stdlib` file for this reason.
 - Some modules take `draft` (default usually `true`), which lowers facet counts. Printplates should pass `draft=false`.
+- Screws in the assembly come from `CAD/fasteners.scad`. Do not include `NopSCAD/lib.scad`, it prints dozens of deprecations and changes `$fa`/`$fs` of the whole assembly.
 - `rudder_axis_*` in `parameters.scad` set the holes in 888_3001/3002/3004 and the length of the carbon rod.
 - `week` in `parameters.scad` is a dummy value for the text embossed on parts.
 

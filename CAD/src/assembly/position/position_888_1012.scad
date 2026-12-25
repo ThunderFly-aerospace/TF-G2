@@ -6,7 +6,7 @@ use <../../888_1012.scad>
     	translate([7.5+16-176-5-0.5-7.5, 0, rotor_head_position_z]+[-9.5, 0, 35])
     	rotate([0, -90, 0])
         {
-    		888_1012();
+    		part_888_1012();
             translate([0,0,-6.7])
-                888_1012_bearing_house();
+                part_888_1012_bearing_house();
         }

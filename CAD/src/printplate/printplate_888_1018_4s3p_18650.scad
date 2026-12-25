@@ -12,4 +12,4 @@ battery_cells = 12;
 
 echo("pack dimensions:", battery_width, battery_height, battery_length);
 
-888_1018(battery_width = battery_width, battery_height = battery_height, battery_length = battery_length, draft=false);
+part_888_1018(battery_width = battery_width, battery_height = battery_height, battery_length = battery_length, draft=false);

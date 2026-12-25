@@ -11,6 +11,10 @@
 //@set_slicing_config(../slicing/default.ini)
 include <../../parameters.scad>
 
+// smooth curves of parts without their own $fn
+$fa = 6;
+$fs = 0.25;
+
 // Complete autogyro in the current configuration: wide fuselage, one-tube pylon,
 // free-flap rotor and skid landing gear (issue #128).
 

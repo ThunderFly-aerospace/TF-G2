@@ -7,7 +7,7 @@ tfmotorscale_holder_width = 20;
 
 lock_axis_diameter = 8; // prumer osy do zamku
 
-module 888_9002(){
+module part_888_9002(){
     translate([0, -base_width/2, 0])
         difference(){
             translate([0, -tfmotorscale_holder_thickness-5, 0])
@@ -22,4 +22,4 @@ module 888_9002(){
 }
 
 
-888_9002();
+part_888_9002();

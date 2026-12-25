@@ -4,7 +4,7 @@ include <../parameters.scad>
 // lean: 1 front holder, -1 rear holder. The skid legs lean away from each other by skid_flare.
 // side: 1 left holder, -1 right holder (mirrored).
 // The position (FL, FR, RL, RR) is engraved in the flat outer end, which lies on the print bed.
-module 888_2101(draft=true, lean=1, side=1) // Skid holder
+module part_888_2101(draft=true, lean=1, side=1) // Skid holder
 {
     label = str(lean > 0 ? "F" : "R", side > 0 ? "L" : "R");
     label_depth = 0.5;  // first layer 0.3 + one 0.2 layer
@@ -12,7 +12,7 @@ module 888_2101(draft=true, lean=1, side=1) // Skid holder
     difference()
     {
         mirror([0, side > 0 ? 0 : 1, 0])
-            888_2101_body(draft=draft, lean=lean);
+            part_888_2101_body(draft=draft, lean=lean);
 
         // upright and readable from outside on the mounted holder
         translate([-1.6, 0, -mount_tube_out_d*1.5 + label_depth])
@@ -22,7 +22,7 @@ module 888_2101(draft=true, lean=1, side=1) // Skid holder
     }
 }
 
-module 888_2101_body(draft=true, lean=1)
+module part_888_2101_body(draft=true, lean=1)
 {
     tube_l=mount_tube_out_d*3;
     tube_screw_l=tube_l/2;
@@ -107,4 +107,4 @@ module 888_2101_body(draft=true, lean=1)
     }
 }
 
-888_2101();
+part_888_2101();

@@ -19,7 +19,7 @@ for(x = [-0.5, 0.5], y=[-0.5, 0.5])
 //pylon_silentblocks();
 
 
-module 888_1007(){
+module part_888_1007(){
 
  translate([base_width/2, 0, 1]) rotate([0, -90, 180]) linear_extrude(1) text(">", halign="center", valign="center", size=5);
  translate([-base_width/2-0.5, 0, 1]) rotate([90, 0, 90]) linear_extrude(1) text(week, halign="center", valign="center", size=5);
@@ -90,4 +90,4 @@ module 888_1007(){
 
 
 //%pylon_pipes();
-888_1007();
+part_888_1007();

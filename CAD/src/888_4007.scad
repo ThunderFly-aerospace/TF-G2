@@ -5,7 +5,7 @@ diameter = 20;
 // Tooth diameter
 tooth_diameter = 3;
 
-module 888_4007(){
+module part_888_4007(){
 	difference(){
 		union(){
 			cylinder(r=diameter/2, h=3, center=true, $fn = 600);
@@ -28,4 +28,4 @@ module 888_4007(){
 	}
 }
 
-888_4007();
+part_888_4007();

@@ -5,4 +5,4 @@ include <../../parameters.scad>
 use <../888_4011.scad>
 
 
-rotate([180, 0, 0]) 888_4011(thickness=2);
+rotate([180, 0, 0]) part_888_4011(thickness=2);

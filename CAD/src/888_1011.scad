@@ -3,7 +3,7 @@
 include <../parameters.scad>
 use <888_1010.scad>
 
-length = 888_1010_rotor_head_width()-2*0.5-0.15-0.55*2; // Length of the part
+length = part_888_1010_rotor_head_width()-2*0.5-0.15-0.55*2; // Length of the part
 axis_diameter = M3_screw_diameter;
 space = 2; // Axis hole distance
 wall = 1;
@@ -12,7 +12,7 @@ add = 8; // prodlouzeni osy ve smeru roll osy
 
 $fn = 100;
 
-module 888_1011(){
+module part_888_1011(){
   translate([0, 0, -wall-axis_diameter/2])
     difference(){
         hull(){
@@ -36,4 +36,4 @@ module 888_1011(){
  translate([0, 5.2, -9.5]) rotate([0, 0, rotor_head_roll]) rotate([0, 180, 0]) rotate([0, 0, 90]) if($children > 0) children(0);
 }
 
-888_1011();
+part_888_1011();

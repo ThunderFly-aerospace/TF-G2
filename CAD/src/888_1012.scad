@@ -58,7 +58,7 @@ starter_rope_d = 39.2;
     ZmenseniTisk = 0.2;
 
 
-module 888_1012_bearing_house(breaking_groove = false, draft = true){
+module part_888_1012_bearing_house(breaking_groove = false, draft = true){
     ZmenseniTisk = 0.1;
     TloustkaDna = TloustkaDna+ZmenseniTisk;
 
@@ -182,7 +182,7 @@ module 888_1012_bearing_house(breaking_groove = false, draft = true){
           }
 }
 
-module 888_1012(draft = true){
+module part_888_1012(draft = true){
 
 
     union(){
@@ -345,8 +345,8 @@ difference(){
         }
 }
 
-888_1012(draft=true);
+part_888_1012(draft=true);
 
 
  translate([0, 0, -bearing_outer_diameter/2 - Bwall - 20])
- 888_1012_bearing_house();
+ part_888_1012_bearing_house();

@@ -19,7 +19,7 @@ pcb_thickness_conn = 6;
 
 
 
-module 888_1013(draft = true){
+module part_888_1013(draft = true){
     difference() {
        translate([12, 0, 0]) rotate([180, 0, 180]) tfslot_888_1002();
 
@@ -33,12 +33,12 @@ module 888_1013(draft = true){
     }
 }
 
-module 888_1013_support(){
+module part_888_1013_support(){
 
     #translate([12, 0, 0]) rotate([180, 0, 180]) tfslot_888_1002_support();
 }
 
-888_1013(draft=$preview);
-888_1013_support();
+part_888_1013(draft=$preview);
+part_888_1013_support();
 
 //888_1010();

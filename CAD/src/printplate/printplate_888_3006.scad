@@ -5,7 +5,7 @@ include <../../parameters.scad>
 use <../888_3006.scad>
 
 rotate([0, -90, 0])
-    888_3006();
+    part_888_3006();
 translate([-25, 22, 0])
     rotate([0, 90, 0])
-        888_3006();
+        part_888_3006();

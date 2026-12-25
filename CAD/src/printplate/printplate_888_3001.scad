@@ -5,4 +5,4 @@ include <../../parameters.scad>
 use <../888_3001.scad>
 
 rotate([0,0,90])
-  888_3001();
+  part_888_3001();

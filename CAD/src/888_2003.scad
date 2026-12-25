@@ -1,6 +1,6 @@
 include <../parameters.scad>
 
-module 888_2003(){
+module part_888_2003(){
     /*
      * Highly Configurable Wheel (One Wheel To Rule Them All)
      *
@@ -1088,4 +1088,4 @@ module 888_2003(){
     }
 }
 
-888_2003();
+part_888_2003();

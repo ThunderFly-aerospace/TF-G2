@@ -6,4 +6,4 @@ use <../888_2005.scad>
 // otoceni a kopie pro tisk
 rotate ([90,0,0])
   translate([-40,30,30])
-    888_2005(draft=false);
+    part_888_2005(draft=false);

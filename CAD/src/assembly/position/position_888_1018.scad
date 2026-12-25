@@ -11,7 +11,7 @@ use <../../888_1018_short_wide.scad>
 color("red")
 translate([120, 0, -7])
 {
-    888_1018();
+    part_888_1018();
     
 }
 

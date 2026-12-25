@@ -13,7 +13,7 @@ inner_thick_d = 25;
 flange_thick_w = 2.5;
 flange_thin_w = 8;
 
-module 888_2007(){
+module part_888_2007(){
 difference(){
 	
 	union(){
@@ -43,4 +43,4 @@ difference(){
 }
 }
 
-888_2007();
+part_888_2007();
