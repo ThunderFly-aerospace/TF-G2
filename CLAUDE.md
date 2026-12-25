@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 TF-G2 is a mostly 3D-printed training autogyro by ThunderFly. The repository holds parametric OpenSCAD sources plus the generated STL/PNG/Blender outputs. There is no test suite or linter; a change is checked by rendering the part and looking at the geometry.
 
-The default branch is `4s` (not `master`); long-lived `4s_*` branches are hardware variants. Most source comments, and most GitHub issues, are in Czech; issue titles should be in English.
+The default branch is `4s` (not `master`); long-lived `4s_*` branches are hardware variants. Versions are named `TF-G2/<version>` after their branch, the current one is `TF-G2/4S` (rules in `CONTRIBUTING.md`). Most source comments, and most GitHub issues, are in Czech; issue titles should be in English.
 
 Libraries in `CAD/src/lib/` and the slicer profiles in `CAD/slicing/3Dprinter_configs` are git submodules with SSH URLs: `git submodule update --init --recursive`.
 

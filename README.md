@@ -67,6 +67,10 @@ In contrast to the well-known [VTOL](https://en.wikipedia.org/wiki/VTOL) aircraf
 
 The autogyro has generally many construction variants. The one, which is in the scope of this repository has a fully tilted rotor. The main advantage of this construction feature is obtaining better controllability over its wide airspeed range. It can also be controlled down to zero forward airspeeds, compared to a classical rudder/elevator setup.
 
+## Versions
+
+Versions are named `TF-G2/<version>`, where the version corresponds to a branch of this repository. The current version is **TF-G2/4S** in the branch [`4s`](https://github.com/ThunderFly-aerospace/TF-G2/tree/4s). See the [naming rules](https://github.com/ThunderFly-aerospace/TF-G2/blob/4s/CONTRIBUTING.md#version-naming).
+
 ## Repository content
 
 ![TF-G2 in hangar](./doc/img/TF-G2_hangar.png)

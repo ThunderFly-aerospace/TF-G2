@@ -16,6 +16,12 @@ If you are not sure how to create that modification, where to place it or you ha
 
 The easiest is to write to us an email or start [a discussion in the repository](https://github.com/ThunderFly-aerospace/TF-G2/discussions). And we can discuss together what would entertain or interest you. Another way is to look to the issues where is the list the [currently known issues](https://github.com/ThunderFly-aerospace/TF-G2/issues). You can found there current troubles which needs a some help. 
 
+### Version naming
+
+A version of the autogyro is named `TF-G2/<version>`, for example `TF-G2/4S`. The slash separates the name of the autogyro from the version. The version does not have to be in lower case.
+
+The version corresponds to the name of a git branch, so that every version can be found and improved. Letter case is not significant: `TF-G2/4S` is developed in the branch `4s`. Use the full name in issues, documentation and releases. To create a new version, branch the version it is based on and name the branch after the new version.
+
 ### Language
 
 You may have noticed that the content of our issues is mostly written in Czech (so far). It is, therefore, that our core-team is based in the Czech Republic and our mature language is Czech. But we have an effort to write titles of issues (at least) in English.
